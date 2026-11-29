@@ -41,7 +41,7 @@ App Store and switch from "Coming soon" to "Download". Also add the Smart App Ba
 
 ## Theme and language
 
-- Light is the default. The button in the navigation switches to dark; the choice is stored in `localStorage` (`gio-theme`) and `terms.html` follows it.
+- Every visit starts in light mode. The button in the navigation switches to dark until the page reloads; the choice is not stored.
 - All colours are CSS variables at the top of the `<style>` block in `index.html` (`:root` for light, `html.dark` for dark). Tailwind classes such as `bg-ink` or `text-strong` point at them.
 - English is `index.html` at `/`. German is `de/index.html` at `/de/`, generated from `index.html` and the `DE` table in `i18n.js`. Elements are linked by `data-i18n="key"` (or `data-i18n-attr="alt:key"`).
 - **After every change to `index.html` or `i18n.js`, run `node build-de.js` and commit both pages.** The script lists keys that have no German text.

@@ -38,10 +38,10 @@
     <link rel="apple-touch-icon" sizes="180x180" href="/favicon/apple-touch-icon.png?v=2" />
     <link rel="manifest" href="/favicon/site.webmanifest" />
 
-    <!-- Theme: light by default, dark only if chosen before. Runs first to avoid a flash. -->
+    <!-- Theme: every visit starts light. Runs first so the language redirect happens before paint. -->
     <script>
         try {
-            if (localStorage.getItem('gio-theme') === 'dark') document.documentElement.classList.add('dark');
+            localStorage.removeItem('gio-theme'); // left over from when the choice was saved
             // English page only: German browsers without a saved choice go to the German page
             if (document.documentElement.lang === 'en' && !localStorage.getItem('gio-lang')
                 && (navigator.language || '').toLowerCase().startsWith('de')) {
@@ -1429,16 +1429,12 @@
         document.addEventListener('gio:lang', updateScreens);
         updateScreens();
 
-        // Theme switch: light by default, the choice is remembered
+        // Theme switch: every visit starts light, the choice lasts until the page reloads
         document.getElementById('theme-toggle').addEventListener('click', () => {
             const dark = document.documentElement.classList.toggle('dark');
             updateScreens();
-            try { localStorage.setItem('gio-theme', dark ? 'dark' : 'light'); } catch (e) {}
             document.querySelector('meta[name="theme-color"]').content = dark ? '#0B0C0E' : '#FFFFFF';
         });
-        if (document.documentElement.classList.contains('dark')) {
-            document.querySelector('meta[name="theme-color"]').content = '#0B0C0E';
-        }
 
         // Mobile Menu Toggle
         function toggleMenu() {

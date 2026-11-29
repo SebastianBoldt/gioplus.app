@@ -15,12 +15,6 @@
     <link rel="shortcut icon" href="/favicon/favicon.ico?v=2" />
     <link rel="apple-touch-icon" sizes="180x180" href="/favicon/apple-touch-icon.png?v=2" />
 
-    <!-- Same theme as the landing page: light by default, dark if chosen there -->
-    <script>
-        try {
-            if (localStorage.getItem('gio-theme') === 'dark') document.documentElement.classList.add('dark');
-        } catch (e) {}
-    </script>
 
     <!-- Google Fonts: IBM Plex Sans (text) & IBM Plex Mono (labels, values) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -537,14 +531,12 @@ Deutschland</p>
                 });
             }
         } catch (e) {}
-        // Theme switch: light by default, the choice is shared with the landing page
+        // Theme switch: every visit starts light, the choice lasts until the page reloads
         const themeColor = document.querySelector('meta[name="theme-color"]');
         document.getElementById('theme-toggle').addEventListener('click', () => {
             const dark = document.documentElement.classList.toggle('dark');
-            try { localStorage.setItem('gio-theme', dark ? 'dark' : 'light'); } catch (e) {}
             themeColor.content = dark ? '#0B0C0E' : '#FFFFFF';
         });
-        if (document.documentElement.classList.contains('dark')) themeColor.content = '#0B0C0E';
         // Nav gets a background once the page scrolls
         const nav = document.getElementById('navbar');
         const onScroll = () => nav.classList.toggle('nav-solid', window.scrollY > 24);
