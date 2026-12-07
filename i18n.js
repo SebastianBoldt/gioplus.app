@@ -85,7 +85,7 @@ const I18N = (() => {
         'pro.r1b': 'Alle 38 Bewegungen in 10 Körperregionen',
         'hero.watch': 'So misst Gio+',
         'hero.historyAlt': 'Gio+ Verlauf: Wochenverlauf und die Kurve deines Bewegungsumfangs',
-        'hero.progressAlt': 'Gio+ Fortschritt: Alltagsbereich des Ellbogens',
+        'hero.progressAlt': 'Gio+ Fortschritt: Alltagsbereich des Knies',
         'hero.dev': 'Entwickelt von',
         'hero.alt': 'Gio+ Goniometer-App auf dem iPhone: Erfolge, Wochenverlauf und der Alltagsbereich des Ellbogens',
         'readout.label': 'Ellbogenbeugung',
