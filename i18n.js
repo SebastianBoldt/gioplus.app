@@ -28,7 +28,11 @@ const I18N = (() => {
     const DE = {
         // Meta
         'meta.title': 'Gio+ - Digitales Goniometer als App für iPhone, iPad, Mac & Apple Watch',
-        'meta.description': 'Gio+ ist ein Tagebuch für die Beweglichkeit deiner Gelenke, für Training, Sport und Alltag. Die Kamera von iPhone, iPad oder Mac misst wie ein digitales Goniometer, wie weit sich Ellbogen, Knie oder Schulter beugen und strecken lassen, und die App hält deinen Bewegungsumfang über die Wochen fest. Ohne Konto, ohne Server: Deine Daten bleiben auf deinem Gerät und in deiner iCloud.',
+        'meta.description': 'Gio+ ist ein digitales Goniometer als App für Training, Sport und Alltag: Die Kamera misst, wie weit sich Ellbogen, Knie oder Schulter beugen und strecken lassen.',
+        // Structured data (JSON-LD) of the German page
+        'ld.description': 'Gio+ ist ein digitales Goniometer als App für iPhone, iPad, Mac und Apple Watch. Die Kamera misst, wie weit sich Ellbogen, Knie oder Schulter beugen und strecken lassen, und die App hält den Bewegungsumfang über die Zeit fest.',
+        'ld.keywords': 'Goniometer, digitales Goniometer, Goniometer App, Bewegungsumfang, Beweglichkeit, Gelenkwinkel messen, Ellbogenbeugung, Kniebeugung, Schulter, Mobility Training, Dehnen',
+        'ld.offer': 'Kostenlos, mit optionalem Pro-Upgrade',
         'meta.ogTitle': 'Gio+ - Das digitale Goniometer für iPhone, iPad, Mac und Apple Watch',
         'meta.ogDescription': 'Dokumentiere deine Beweglichkeit: Miss mit der Kamera von iPhone, iPad oder Mac, wie weit sich Ellbogen, Knie oder Schulter beugen und strecken lassen, und sieh Woche für Woche, was sich verändert.',
         'theme.toggle': 'Zwischen hellem und dunklem Modus wechseln',
