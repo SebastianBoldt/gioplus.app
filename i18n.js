@@ -2,8 +2,7 @@
 //
 // English lives in index.html. Every translatable element carries data-i18n="key"
 // (or data-i18n-attr="attribute:key" for alt and aria-label). German is the DE table below.
-// EN only holds strings that are not in the HTML by default: texts set from JavaScript
-// and the "live" variants used once APP_STORE_URL is set.
+// EN only holds strings that are not in the HTML by default: texts set from JavaScript.
 //
 // The German page /de/index.html is generated from index.html and this file:
 //
@@ -18,9 +17,6 @@
 const I18N = (() => {
     const EN = {
         'meta.title': 'Gio+ - Digital Goniometer App for iPhone, iPad, Mac & Apple Watch',
-        'cta.liveShort': 'Download',
-        'cta.live': 'Download on the App Store',
-        'hero.badgeLive': 'Goniometer app · iPhone, iPad, Mac and Apple Watch',
         'tl.current': 'Current',
         'tl.selected': 'Selected',
         'tl.play': 'Play',
@@ -43,8 +39,6 @@ const I18N = (() => {
         'nav.devices': 'Geräte',
         'nav.privacy': 'Datenschutz',
         'nav.pro': 'Pro',
-        'cta.soonShort': 'Demnächst',
-        'cta.soon': 'Demnächst im App Store',
         'cta.liveShort': 'Laden',
         'cta.live': 'Im App Store laden',
 
@@ -83,7 +77,6 @@ const I18N = (() => {
         'for.notice': 'Gio+ misst nur. Die App gibt keine Trainings- oder Übungsempfehlung. Bei Beschwerden oder nach einer Verletzung sprich mit Fachleuten, bevor du an deine Grenzen gehst.',
 
         // Hero
-        'hero.badge': 'Goniometer-App · Demnächst für iPhone, iPad, Mac und Apple Watch',
         'hero.badgeLive': 'Goniometer-App · iPhone, iPad, Mac und Apple Watch',
         'hero.claim': 'Die fortschrittlichste Goniometer-App.',
         'hero.h1': 'Dokumentiere deine Beweglichkeit mit iPhone, iPad, Mac oder Apple Watch.',
@@ -297,7 +290,7 @@ const I18N = (() => {
     }
 
     // Applies a language to the page. Each page is already written in its language,
-    // so this mostly matters for keys switched at runtime (the "live" App Store texts).
+    // so this mostly matters for texts set from JavaScript.
     function set(lang) {
         api.lang = lang === 'de' ? 'de' : 'en';
         document.querySelectorAll('[data-i18n]').forEach(el => { el.innerHTML = t(el.dataset.i18n); });

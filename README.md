@@ -33,11 +33,12 @@ npm run dev
 
 Then open http://localhost:4322. Without npm: `python3 -m http.server 4322`.
 
-## Going live in the App Store
+## App Store link
 
-Set `APP_STORE_URL` at the bottom of `index.html`. All download buttons then link to the
-App Store and switch from "Coming soon" to "Download". Also add the Smart App Banner in the
-`<head>` (`<meta name="apple-itunes-app" content="app-id=…">`).
+Gio+ is live: https://apps.apple.com/app/gio-goniometer/id6838293329 (no country in the
+path, so Apple sends each visitor to their own storefront). The link sits on the four
+`js-appstore` buttons and in the structured data of `index.html`; the Smart App Banner is
+the `apple-itunes-app` meta tag in the `<head>`.
 
 ## Theme and language
 
