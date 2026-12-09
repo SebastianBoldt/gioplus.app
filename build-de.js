@@ -76,6 +76,9 @@ html = html.replace(/gioplus-hero\.png/g, 'gioplus-hero-de.png');
 // German screenshots from the first paint
 html = html.replace(/\/media\/screens\/light-en-/g, '/media/screens/light-de-');
 
+// German accessibility page
+html = html.replace(/href="\/accessibility\.html"/g, 'href="/de/accessibility.html"');
+
 // Language switch
 swap('<a href="/" data-lang="en" hreflang="en" aria-current="true">EN</a>', '<a href="/" data-lang="en" hreflang="en">EN</a>');
 swap('<a href="/de/" data-lang="de" hreflang="de">DE</a>', '<a href="/de/" data-lang="de" hreflang="de" aria-current="true">DE</a>');

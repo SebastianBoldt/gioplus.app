@@ -269,6 +269,7 @@ const I18N = (() => {
         'footer.privacy': 'Datenschutzerklärung',
         'footer.terms': 'Nutzungsbedingungen',
         'footer.imprint': 'Impressum',
+        'footer.accessibility': 'Bedienungshilfen',
     };
 
     const original = {}; // text as written in the HTML, by key
