@@ -254,24 +254,19 @@
             background-clip: text;
             -webkit-text-fill-color: transparent;
         }
-        /* Hero: three staggered screens in one thin frame, the video in front */
+        /* Hero: three screens side by side, each a step lower than the one before */
         .hero-demo {
-            aspect-ratio: 100 / 108;
+            aspect-ratio: 100 / 77;
         }
-        .hero-video,
         .hero-shot {
             position: absolute;
-            width: 46%;
+            width: 31.5%;
             border-radius: 9% / 4.2%;
-            /* A rim in the page colour with a hairline around it sets the overlapping screens apart, in light and dark */
-            border: 4px solid rgb(var(--ink));
-            box-shadow: 0 0 0 1px var(--line-strong), 0 28px 50px -26px var(--phone-shadow);
+            box-shadow: 0 28px 50px -26px var(--phone-shadow);
         }
-        .hero-video {
-            left: 0;
-            top: 0;
-            z-index: 1;
-        }
+        .hero-shot:nth-child(1) { left: 0; top: 0; }
+        .hero-shot:nth-child(2) { left: 34.25%; top: 5%; }
+        .hero-shot:nth-child(3) { left: 68.5%; top: 10%; }
         /* A single screenshot in the same frame, used side by side in the features header */
         .shot {
             border-radius: 9% / 4.2%;
@@ -560,7 +555,7 @@
         <div class="max-w-6xl mx-auto px-6 relative grid lg:grid-cols-12 gap-12 items-center pb-16 lg:pb-20">
             <!-- Text. On phones the column dissolves (display: contents) so the screens can sit
                  between the headline and the description: headline, screens, description. -->
-            <div class="max-lg:contents lg:col-span-6 reveal">
+            <div class="max-lg:contents lg:col-span-5 reveal">
                 <div class="max-lg:order-1">
                 <p class="font-mono text-xs uppercase tracking-[0.18em] text-muted mb-6 flex items-center gap-3">
                     <span class="inline-block w-2 h-2 rounded-full bg-brand shrink-0"></span>
@@ -588,14 +583,12 @@
                 </div>
             </div>
 
-            <!-- What the app does: the camera measurement in front, progress and history behind it -->
-            <div class="max-lg:order-2 max-lg:w-full lg:col-span-6 reveal">
-                <div class="hero-demo relative w-full max-w-[540px] mx-auto">
-                    <div class="video-card hero-shot" style="left: 54%; top: 7%"><img data-screen="widgets" src="/media/screens/light-en-widgets.jpg" alt="Gio+ widgets on the Home Screen: everyday range, measured today and the history with its trend line" data-i18n-attr="alt:hero.widgetsAlt" width="603" height="1310"></div>
-                    <div class="video-card hero-shot" style="left: 27%; top: 3.5%"><img data-screen="progress" src="/media/screens/light-en-progress.jpg" alt="Gio+ progress view: everyday range of the knee" data-i18n-attr="alt:hero.progressAlt" width="603" height="1310"></div>
-                    <div class="video-card hero-video">
-                        <img data-screen="camera" src="/media/screens/light-en-camera.jpg" alt="Gio+ camera measurement: a person stands side-on, the app draws the elbow angle of 101° on the camera image" data-i18n-attr="alt:hero.cameraAlt" width="603" height="1310">
-                    </div>
+            <!-- What the app does: camera measurement, progress and the widgets, side by side -->
+            <div class="max-lg:order-2 max-lg:w-full lg:col-span-7 reveal">
+                <div class="hero-demo relative w-full max-w-[640px] mx-auto">
+                    <div class="video-card hero-shot"><img data-screen="camera" src="/media/screens/light-en-camera.jpg" alt="Gio+ camera measurement: a person stands side-on, the app draws the elbow angle of 101° on the camera image" data-i18n-attr="alt:hero.cameraAlt" width="603" height="1310"></div>
+                    <div class="video-card hero-shot"><img data-screen="progress" src="/media/screens/light-en-progress.jpg" alt="Gio+ progress view: everyday range of the knee" data-i18n-attr="alt:hero.progressAlt" width="603" height="1310"></div>
+                    <div class="video-card hero-shot"><img data-screen="widgets" src="/media/screens/light-en-widgets.jpg" alt="Gio+ widgets on the Home Screen: everyday range, measured today and the history with its trend line" data-i18n-attr="alt:hero.widgetsAlt" width="603" height="1310"></div>
                 </div>
             </div>
         </div>
