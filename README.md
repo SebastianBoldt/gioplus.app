@@ -52,7 +52,7 @@ the `apple-itunes-app` meta tag in the `<head>`.
 - Both pages carry `hreflang` links and are in `sitemap.xml`, so search engines index each language under its own address.
 - All asset paths are root-absolute (`/media/...`), so the same markup works under `/de/`. Preview through a local server, not by opening the file.
 - German terms follow `Gio/Localizable.xcstrings` in the app repo.
-- The hero shows real screenshots from `media/screens/<light|dark>-<en|de>-<progress|history|achievements>.jpg`; the page picks the set that matches theme and language.
+- The hero shows real screenshots from `media/screens/<light|dark>-<en|de>-<camera|progress|widgets>.jpg`; the page picks the set that matches theme and language.
 - Not translated: the measurement video (English app UI) and `terms.html`.
 
 ### Retaking the hero screenshots

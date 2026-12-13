@@ -88,7 +88,7 @@ const I18N = (() => {
         'hero.p': 'Gio+ misst 38 Gelenkbewegungen von der Halswirbelsäule bis zur Großzehe: mit der Kamera, mit dem Lagesensor deines iPhones, aus einem Foto oder von Hand eingetragen. Jede Messung wird mit Datum gespeichert. So siehst du Woche für Woche, wie sich deine Beweglichkeit verändert.',
         'pro.r1b': 'Alle 38 Bewegungen in 10 Körperregionen',
         'hero.watch': 'So misst Gio+',
-        'hero.historyAlt': 'Gio+ Verlauf: Wochenverlauf und die Kurve deines Bewegungsumfangs mit Trendlinie',
+        'hero.widgetsAlt': 'Gio+ Widgets auf dem Home-Bildschirm: Alltagsbereich, heute gemessen und der Verlauf mit Trendlinie',
         'hero.progressAlt': 'Gio+ Fortschritt: Alltagsbereich des Knies',
         'hero.dev': 'Entwickelt von',
         'hero.alt': 'Gio+ Goniometer-App auf dem iPhone: Erfolge, Wochenverlauf und der Alltagsbereich des Ellbogens',
