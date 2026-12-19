@@ -54,4 +54,40 @@
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
     </url>
+    <url>
+        <loc>https://gioplus.app/range-of-motion-app/</loc>
+        <lastmod>2026-12-19</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
+    <url>
+        <loc>https://gioplus.app/de/beweglichkeit-messen/</loc>
+        <lastmod>2026-12-19</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
+    <url>
+        <loc>https://gioplus.app/measure-knee-flexion/</loc>
+        <lastmod>2026-12-19</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
+    <url>
+        <loc>https://gioplus.app/de/kniebeugung-messen/</loc>
+        <lastmod>2026-12-19</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
+    <url>
+        <loc>https://gioplus.app/range-of-motion-reference-values/</loc>
+        <lastmod>2026-12-19</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
+    <url>
+        <loc>https://gioplus.app/de/bewegungsumfang-referenzwerte/</loc>
+        <lastmod>2026-12-19</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
 </urlset>

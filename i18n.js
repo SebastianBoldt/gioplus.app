@@ -84,6 +84,7 @@ const I18N = (() => {
         'range.thRef': 'Referenz',
         'range.thSource': 'Quelle',
         'range.note': 'Richtwerte wie in der App. Sie hängen von der Aufgabe und von der Messmethode ab.',
+        'range.all': 'Referenzwerte für alle 38 Bewegungen',
 
         // App screens rebuilt on the page (wording as in the app)
         'app.functionalRange': 'Alltagsbereich',
@@ -252,6 +253,9 @@ const I18N = (() => {
         'footer.accessibility': 'Bedienungshilfen',
         'footer.appPage': 'Goniometer-App',
         'footer.whatPage': 'Was ist ein Goniometer?',
+        'footer.romPage': 'Beweglichkeit messen',
+        'footer.kneePage': 'Kniebeugung messen',
+        'footer.refPage': 'Referenzwerte',
         'how.what': 'Was ist ein Goniometer?',
         'how.app': 'Mehr zur Goniometer-App',
     };

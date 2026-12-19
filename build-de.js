@@ -79,6 +79,9 @@ html = html.replace(/\/media\/screens\/light-en-/g, '/media/screens/light-de-');
 // German accessibility and content pages
 html = html.replace(/href="\/goniometer-app\/"/g, 'href="/de/goniometer-app/"');
 html = html.replace(/href="\/what-is-a-goniometer\/"/g, 'href="/de/was-ist-ein-goniometer/"');
+html = html.replace(/href="\/range-of-motion-app\/"/g, 'href="/de/beweglichkeit-messen/"');
+html = html.replace(/href="\/measure-knee-flexion\/"/g, 'href="/de/kniebeugung-messen/"');
+html = html.replace(/href="\/range-of-motion-reference-values\/"/g, 'href="/de/bewegungsumfang-referenzwerte/"');
 html = html.replace(/href="\/accessibility\.html"/g, 'href="/de/accessibility.html"');
 
 // Language switch

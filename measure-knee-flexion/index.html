@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<!-- Content page, written by hand in English (/measure-knee-flexion/) and German (/de/kniebeugung-messen/):
+     change both together. Facts come from FEATURES.md and JointReference.swift in the app repo.
+     Wording stays with training, sport and daily life; see "Zweck und Grenzen" in FEATURES.md. -->
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="apple-itunes-app" content="app-id=6838293329">
+    <title>How to Measure Knee Flexion with Your iPhone – Gio+</title>
+    <meta name="description" content="Measure knee flexion and extension with the iPhone camera or motion sensor: posture, steps and guide values in degrees, explained with Gio+.">
+    <meta name="robots" content="index, follow">
+    <meta name="theme-color" content="#FFFFFF">
+    <link rel="canonical" href="https://gioplus.app/measure-knee-flexion/">
+    <link rel="alternate" hreflang="en" href="https://gioplus.app/measure-knee-flexion/">
+    <link rel="alternate" hreflang="de" href="https://gioplus.app/de/kniebeugung-messen/">
+    <link rel="alternate" hreflang="x-default" href="https://gioplus.app/measure-knee-flexion/">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="Gio+">
+    <meta property="og:url" content="https://gioplus.app/measure-knee-flexion/">
+    <meta property="og:title" content="How to Measure Knee Flexion with Your iPhone – Gio+">
+    <meta property="og:description" content="Measure knee flexion and extension with the iPhone camera or motion sensor: posture, steps and guide values in degrees, explained with Gio+.">
+    <meta property="og:image" content="https://gioplus.app/gioplus-hero.png">
+    <!-- Favicons -->
+    <link rel="icon" type="image/png" href="/favicon/favicon-96x96.png?v=2" sizes="96x96" />
+    <link rel="icon" type="image/svg+xml" href="/favicon/favicon.svg?v=2" />
+    <link rel="shortcut icon" href="/favicon/favicon.ico?v=2" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/favicon/apple-touch-icon.png?v=2" />
+
+
+    <!-- Google Fonts: IBM Plex Sans (text) & IBM Plex Mono (labels, values) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <!-- Phosphor Icons: only the three weights the pages use (regular, bold, fill) -->
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2/src/regular/style.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2/src/bold/style.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2/src/fill/style.css">
+
+    <style>
+        /* Colours, labels and controls are the same as on the landing page (index.html) */
+        /* Light is the default. Values are RGB triplets so Tailwind can add opacity. */
+        :root {
+            --ink: 255 255 255;
+            --panel: 246 247 249;
+            --strong: 11 12 14;
+            --text: 31 35 40;
+            --muted: 87 96 106;
+            --dim: 110 119 129;
+            --brand: 0 113 235;      /* system blue, darkened for contrast on white */
+            --mint: 26 127 55;
+            --track: 229 229 234;
+            --line: rgba(15, 23, 42, 0.12);
+            --line-strong: rgba(15, 23, 42, 0.24);
+            --grid-major: rgba(15, 23, 42, 0.06);
+            --grid-minor: rgba(15, 23, 42, 0.03);
+            --tick: rgba(15, 23, 42, 0.45);
+            --tick-minor: rgba(15, 23, 42, 0.22);
+            /* App surfaces in the illustrations (iOS light) */
+            --app-bg: 242 242 247;
+            --app-card: 255 255 255;
+            --gauge-track: 229 229 234;
+            --gauge-normal: 142 142 147;
+            --func: 52 199 89;
+            --arc: 0 122 255;
+            --phone-shadow: rgba(15, 23, 42, 0.4);
+        }
+        html.dark {
+            --ink: 11 12 14;
+            --panel: 17 19 23;
+            --strong: 255 255 255;
+            --text: 232 234 237;
+            --muted: 139 144 153;
+            --dim: 108 114 124;
+            --brand: 10 132 255;     /* iOS system blue as in the app screenshots */
+            --mint: 48 209 88;
+            --track: 44 44 46;
+            --line: rgba(255, 255, 255, 0.09);
+            --line-strong: rgba(255, 255, 255, 0.18);
+            --grid-major: rgba(255, 255, 255, 0.05);
+            --grid-minor: rgba(255, 255, 255, 0.022);
+            --tick: rgba(255, 255, 255, 0.35);
+            --tick-minor: rgba(255, 255, 255, 0.18);
+            --app-bg: 0 0 0;
+            --app-card: 28 28 30;
+            --gauge-track: 44 44 46;
+            --gauge-normal: 107 107 120;
+            --func: 48 161 78;
+            --arc: 10 132 255;
+            --phone-shadow: rgba(0, 0, 0, 0.8);
+        }
+
+        body {
+            font-feature-settings: "ss01", "tnum";
+        }
+        .lbl {
+            font-family: "IBM Plex Mono", ui-monospace, monospace;
+            font-size: 0.6875rem;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: rgb(var(--dim));
+        }
+        .graph-paper {
+            background-image:
+                linear-gradient(var(--grid-major) 1px, transparent 1px),
+                linear-gradient(90deg, var(--grid-major) 1px, transparent 1px),
+                linear-gradient(var(--grid-minor) 1px, transparent 1px),
+                linear-gradient(90deg, var(--grid-minor) 1px, transparent 1px);
+            background-size: 40px 40px, 40px 40px, 8px 8px, 8px 8px;
+            -webkit-mask-image: linear-gradient(to bottom, black 0%, black 55%, transparent 100%);
+            mask-image: linear-gradient(to bottom, black 0%, black 55%, transparent 100%);
+        }
+        .nav-solid {
+            background: rgb(var(--ink) / 0.9);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--line);
+        }
+        a:focus-visible,
+        button:focus-visible {
+            outline: 2px solid rgb(var(--brand));
+            outline-offset: 3px;
+        }
+        .icon-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 2rem;
+            height: 2rem;
+            border: 1px solid var(--line-strong);
+            border-radius: 6px;
+            color: rgb(var(--muted));
+        }
+        .icon-btn:hover {
+            color: rgb(var(--strong));
+        }
+        html.dark .icon-moon,
+        html:not(.dark) .icon-sun {
+            display: none;
+        }
+
+        /* Legal text */
+        .legal-section + .legal-section {
+            margin-top: 5rem;
+        }
+        .legal-section p {
+            margin-bottom: 1rem;
+            line-height: 1.7;
+            color: rgb(var(--text));
+        }
+        .legal-section h3 {
+            font-size: 1.125rem;
+            font-weight: 600;
+            color: rgb(var(--strong));
+            margin: 2.75rem 0 0.75rem;
+            padding-top: 1.25rem;
+            border-top: 1px solid var(--line);
+        }
+        .legal-section h4 {
+            font-size: 0.9375rem;
+            font-weight: 600;
+            color: rgb(var(--strong));
+            margin: 1.5rem 0 0.4rem;
+        }
+        .legal-section ul {
+            margin: 0 0 1rem;
+            padding-left: 1.25rem;
+            list-style: disc;
+            line-height: 1.7;
+        }
+        .legal-section ul li::marker {
+            color: rgb(var(--dim));
+        }
+        .legal-section ul.plain {
+            list-style: none;
+            padding-left: 1rem;
+            border-left: 1px solid var(--line);
+        }
+        .legal-section a {
+            color: rgb(var(--brand));
+            text-decoration: underline;
+            text-underline-offset: 3px;
+        }
+    </style>
+
+    <!-- Tailwind CSS, built into one file (npm run build:css). It comes after the styles above
+         so that utilities such as "hidden" keep winning over them. -->
+    <link rel="stylesheet" href="/site.css">
+    <style>
+        /* Guide values table */
+        .ref-table { width: 100%; border-collapse: collapse; font-size: 0.875rem; margin: 1.5rem 0; }
+        .ref-table th, .ref-table td { text-align: left; padding: 0.75rem 1rem 0.75rem 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+        .ref-table thead th { font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: 0.6875rem; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; color: rgb(var(--muted)); border-bottom-color: var(--line-strong); }
+        .ref-table tbody th { font-weight: 600; color: rgb(var(--strong)); }
+        .legal-section ol { margin: 0 0 1rem; padding-left: 1.25rem; list-style: decimal; line-height: 1.7; }
+        .legal-section ol li::marker { color: rgb(var(--dim)); }
+        .ref-table .group th { padding-top: 1.75rem; font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: 0.6875rem; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; color: rgb(var(--brand)); }
+        .ref-table td.num { font-family: "IBM Plex Mono", ui-monospace, monospace; white-space: nowrap; }
+        .ref-table td.src { color: rgb(var(--muted)); font-size: 0.75rem; }
+        .legal-section li strong { color: rgb(var(--strong)); font-weight: 600; }
+        .btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.6rem; border-radius: 6px; background: rgb(var(--brand)); color: #fff; font-weight: 500; transition: filter 0.15s ease; }
+        .btn:hover { filter: brightness(1.12); }
+        .legal-section + div a.btn { text-decoration: none; }
+    </style>
+</head>
+<body class="bg-ink text-text font-sans antialiased selection:bg-brand selection:text-white overflow-x-hidden">
+
+<main>
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 top-0 transition-colors duration-200" id="navbar">
+        <div class="max-w-6xl mx-auto px-6 h-16 flex justify-between items-center gap-4">
+            <a href="/" class="text-lg font-semibold tracking-tight text-strong flex items-center gap-2.5">
+                <img src="/AppIcon-160.png" alt="Gio+" width="160" height="160" class="w-7 h-7 rounded-md object-cover">
+                <span>Gio<span class="text-brand">+</span></span>
+            </a>
+            <div class="flex items-center gap-3 lg:gap-6">
+                <a href="/de/kniebeugung-messen/" hreflang="de" lang="de" class="text-sm text-muted hover:text-strong transition-colors">Deutsch</a>
+                <button type="button" id="theme-toggle" class="icon-btn" aria-label="Switch between light and dark mode">
+                    <i class="ph ph-moon icon-moon"></i><i class="ph ph-sun icon-sun"></i>
+                </button>
+                <a href="/" class="text-sm text-muted hover:text-strong transition-colors flex items-center gap-1.5"><i class="ph ph-arrow-left" aria-hidden="true"></i><span>gioplus.app</span></a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Header -->
+    <header class="relative pt-32 pb-14 border-b border-line">
+        <div class="graph-paper absolute inset-0 pointer-events-none" aria-hidden="true"></div>
+        <div class="relative max-w-6xl mx-auto px-6">
+            <div class="lbl mb-4">Knee flexion · Gio+</div>
+            <h1 class="text-4xl md:text-5xl font-semibold tracking-tight text-strong max-w-3xl">How to measure knee flexion with your iPhone</h1>
+        </div>
+    </header>
+
+    <div class="max-w-6xl mx-auto px-6 py-16 lg:py-20">
+        <div class="max-w-3xl">
+        <div class="legal-section mb-14">
+            <p>Knee flexion is the angle between thigh and lower leg when you bend the knee. A straight leg is 0°. Gio+ measures the angle with the camera or with the motion sensor of the iPhone.</p>
+        </div>
+
+        <figure class="mb-14 w-48 sm:w-56">
+            <img src="/media/screens/light-en-progress.jpg" alt="Gio+ progress view for the right knee: flexion 109°, extension 5°, arc of 104° next to the everyday range" width="603" height="1310" class="block w-full h-auto rounded-[28px] border border-line">
+        </figure>
+
+        <section id="what" class="legal-section scroll-mt-24">
+            <div class="flex items-center gap-4 mb-8">
+                <span class="font-mono text-xs text-brand">01</span>
+                <span class="h-px flex-1 bg-line"></span>
+            </div>
+            <h2 class="text-3xl md:text-4xl font-semibold tracking-tight text-strong mb-6">What is measured at the knee</h2>
+            <p>The angle lies between three points: hip, knee and ankle. Gio+ records two values. Extension is the angle that remains when you straighten the leg as far as you can. Flexion is the angle at your deepest bend. The difference between the two is the range of motion.</p>
+        </section>
+
+        <section id="camera" class="legal-section scroll-mt-24">
+            <div class="flex items-center gap-4 mb-8">
+                <span class="font-mono text-xs text-brand">02</span>
+                <span class="h-px flex-1 bg-line"></span>
+            </div>
+            <h2 class="text-3xl md:text-4xl font-semibold tracking-tight text-strong mb-6">Measuring with the camera</h2>
+            <p>The camera is the method Gio+ suggests for the knee. It works on iPhone, iPad and Mac.</p>
+            <ol>
+                <li>Set the device upright, tilted by no more than 8°, and step back 1 to 2 m.</li>
+                <li>Stand side-on to the camera so that hip, knee and ankle are in the picture. A checklist shows whether the device, the joint, the view and the distance fit. Once all points have been green for 1.5 seconds, the measurement starts by itself.</li>
+                <li>Straighten and bend the knee in three rounds. Keep the thigh still and move only at the knee. A value counts once you hold your end position steady for 2 seconds.</li>
+                <li>The result shows the average of the three rounds for extension, flexion and range of motion.</li>
+            </ol>
+            <p>Voice prompts, sounds and haptics lead through the steps, because you stand too far away to read the display.</p>
+        </section>
+
+        <section id="sensor" class="legal-section scroll-mt-24">
+            <div class="flex items-center gap-4 mb-8">
+                <span class="font-mono text-xs text-brand">03</span>
+                <span class="h-px flex-1 bg-line"></span>
+            </div>
+            <h2 class="text-3xl md:text-4xl font-semibold tracking-tight text-strong mb-6">Measuring with the iPhone sensor</h2>
+            <p>The motion sensor measures without a camera. The animated guide in the app shows the posture.</p>
+            <ol>
+                <li>Lie face down with the thigh flat on the surface and the leg straight.</li>
+                <li>Lay the iPhone flat on your calf, display up, and hold it there. A sports armband keeps it in place.</li>
+                <li>Bend and straighten the knee in three rounds and hold each end position steady for 2 seconds.</li>
+            </ol>
+            <p>At the knee the sensor measures against the horizontal, so there is no zeroing step. Announcements read out every value.</p>
+        </section>
+
+        <section id="other" class="legal-section scroll-mt-24">
+            <div class="flex items-center gap-4 mb-8">
+                <span class="font-mono text-xs text-brand">04</span>
+                <span class="h-px flex-1 bg-line"></span>
+            </div>
+            <h2 class="text-3xl md:text-4xl font-semibold tracking-tight text-strong mb-6">From a photo or by hand</h2>
+            <p>Gio+ also finds the knee angle in a photo of the start and end position. You can move the three points or set them yourself. A value you measured some other way, for example with a classic <a href="/what-is-a-goniometer/">goniometer</a>, can be entered by hand with any date.</p>
+        </section>
+
+        <section id="values" class="legal-section scroll-mt-24">
+            <div class="flex items-center gap-4 mb-8">
+                <span class="font-mono text-xs text-brand">05</span>
+                <span class="h-px flex-1 bg-line"></span>
+            </div>
+            <h2 class="text-3xl md:text-4xl font-semibold tracking-tight text-strong mb-6">Guide values for knee flexion</h2>
+            <p>Everyday tasks need different amounts of knee flexion. Gio+ uses these guide values for its milestones:</p>
+            <div class="overflow-x-auto"><table class="ref-table">
+                <caption class="sr-only">Guide values for knee flexion used in Gio+</caption>
+                <thead><tr><th scope="col">Task</th><th scope="col">Knee flexion</th></tr></thead>
+                <tbody>
+                    <tr><th scope="row">Walking on level ground</th><td class="num">65°</td></tr>
+                    <tr><th scope="row">Climbing stairs</th><td class="num">85°</td></tr>
+                    <tr><th scope="row">Rising from a chair</th><td class="num">95°</td></tr>
+                    <tr><th scope="row">Tying shoes</th><td class="num">105°</td></tr>
+                    <tr><th scope="row">Everyday range</th><td class="num">10–110°</td></tr>
+                    <tr><th scope="row">Reference range (deep squat)</th><td class="num">0–135°</td></tr>
+                </tbody>
+            </table></div>
+            <p>Sources: Laubenthal (1972), Rowe et al. (2000). The values are averages and depend on the task and on how the angle is measured. They say nothing about what is right or reachable for one person. Values for all other joints are in the <a href="/range-of-motion-reference-values/">table of reference values</a>.</p>
+        </section>
+
+        <section id="history" class="legal-section scroll-mt-24">
+            <div class="flex items-center gap-4 mb-8">
+                <span class="font-mono text-xs text-brand">06</span>
+                <span class="h-px flex-1 bg-line"></span>
+            </div>
+            <h2 class="text-3xl md:text-4xl font-semibold tracking-tight text-strong mb-6">Following the knee angle over weeks</h2>
+            <p>Every measurement is saved with its date, separately for the left and the right knee. The <a href="/range-of-motion-app/">history</a> shows flexion, extension and range as a curve, with a trend line from five measurement days on.</p>
+        </section>
+
+        <section id="purpose" class="legal-section scroll-mt-24">
+            <div class="flex items-center gap-4 mb-8">
+                <span class="font-mono text-xs text-brand">07</span>
+                <span class="h-px flex-1 bg-line"></span>
+            </div>
+            <h2 class="text-3xl md:text-4xl font-semibold tracking-tight text-strong mb-6">What Gio+ is made for</h2>
+            <p>Gio+ is made for training, sport and daily life, for example to see how squat depth or flexibility changes with mobility training.</p>
+            <p>The app only measures. It makes no diagnosis and gives no training or exercise advice. The readings are estimates. Gio+ is not a medical device.</p>
+        </section>
+
+        <div class="mt-16 flex flex-col sm:flex-row sm:items-center gap-5">
+            <a href="https://apps.apple.com/app/gio-goniometer/id6838293329" target="_blank" rel="noopener" class="btn px-6 py-3.5">
+                <i class="ph ph-apple-logo text-lg" aria-hidden="true"></i>
+                <span>Download on the App Store</span>
+            </a>
+            <a href="/range-of-motion-reference-values/" class="text-sm text-brand underline underline-offset-4">Reference values for all joints</a>
+        </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="border-t border-line pt-14 pb-8">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="grid md:grid-cols-4 gap-10 mb-14">
+                <div class="md:col-span-2">
+                    <a href="/" class="text-lg font-semibold tracking-tight text-strong flex items-center gap-2.5 mb-3">
+                        <img src="/AppIcon-160.png" alt="Gio+" width="160" height="160" class="w-7 h-7 rounded-md object-cover">
+                        <span>Gio<span class="text-brand">+</span></span>
+                    </a>
+                    <p class="text-muted max-w-sm text-sm leading-relaxed">The goniometer app for flexibility and mobility training. For iPhone, iPad, Mac and Apple Watch.</p>
+                </div>
+                <div>
+                    <h4 class="lbl mb-4">App</h4>
+                    <ul class="space-y-2.5 text-muted text-sm">
+                        <li><a href="/#features" class="hover:text-strong transition-colors">Features</a></li>
+                        <li><a href="/#reference" class="hover:text-strong transition-colors">Everyday range</a></li>
+                        <li><a href="/#devices" class="hover:text-strong transition-colors">Devices</a></li>
+                        <li><a href="/#pro" class="hover:text-strong transition-colors">Free and Pro</a></li>
+                        <li><a href="/goniometer-app/" class="hover:text-strong transition-colors">Goniometer app</a></li>
+                        <li><a href="/what-is-a-goniometer/" class="hover:text-strong transition-colors">What is a goniometer?</a></li>
+                        <li><a href="/range-of-motion-app/" class="hover:text-strong transition-colors">Range of motion app</a></li>
+                        <li><a href="/measure-knee-flexion/" class="hover:text-strong transition-colors">Measure knee flexion</a></li>
+                        <li><a href="/range-of-motion-reference-values/" class="hover:text-strong transition-colors">Reference values</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="lbl mb-4">Legal</h4>
+                    <ul class="space-y-2.5 text-muted text-sm">
+                        <li><a href="/terms.html#privacy-policy" class="hover:text-strong transition-colors">Privacy Policy</a></li>
+                        <li><a href="/terms.html#terms" class="hover:text-strong transition-colors">Terms</a></li>
+                        <li><a href="/terms.html#imprint" class="hover:text-strong transition-colors">Imprint</a></li>
+                        <li><a href="/accessibility.html" class="hover:text-strong transition-colors">Accessibility</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-line pt-6 flex flex-col md:flex-row justify-between items-center gap-3 font-mono text-[11px] text-dim">
+                <p>© 2026 Sebastian Boldt</p>
+                <a href="https://sebastianboldt.io" class="hover:text-strong transition-colors">sebastianboldt.io</a>
+            </div>
+        </div>
+    </footer>
+</main>
+
+    <script>
+        // Theme switch: every visit starts light, the choice lasts until the page reloads
+        const themeColor = document.querySelector('meta[name="theme-color"]');
+        document.getElementById('theme-toggle').addEventListener('click', () => {
+            const dark = document.documentElement.classList.toggle('dark');
+            themeColor.content = dark ? '#0B0C0E' : '#FFFFFF';
+        });
+        // Nav gets a background once the page scrolls
+        const nav = document.getElementById('navbar');
+        const onScroll = () => nav.classList.toggle('nav-solid', window.scrollY > 24);
+        window.addEventListener('scroll', onScroll, { passive: true });
+        onScroll();
+    </script>
+</body>
+</html>

@@ -19,8 +19,10 @@ media/            Screen recording of a measurement (MP4, WebM, poster)
 terms.html        Privacy policy, terms of use and imprint (own copy of the landing page styles)
 accessibility.html  Accessibility page, English; de/accessibility.html is the German one. Both are written by hand:
                   change them together. Source: FEATURES.md in the app repo. Also the Accessibility URL in App Store Connect.
-goniometer-app/, what-is-a-goniometer/   Content pages for search, English; the German ones are de/goniometer-app/ and
-                  de/was-ist-ein-goniometer/. Written by hand: change both languages together. Facts come from FEATURES.md
+goniometer-app/, what-is-a-goniometer/, range-of-motion-app/, measure-knee-flexion/, range-of-motion-reference-values/
+                  Content pages for search, English; the German ones are de/goniometer-app/, de/was-ist-ein-goniometer/,
+                  de/beweglichkeit-messen/, de/kniebeugung-messen/ and de/bewegungsumfang-referenzwerte/. The reference
+                  table follows JointReference.swift in the app repo. Written by hand: change both languages together. Facts come from FEATURES.md
                   and the landing page; wording stays with training, sport and daily life.
 AppIcon.png       App icon, composited from Gio/AppIcon.icon in the app repo on a dark tile
 gioplus-hero.png  Preview image for link sharing (og:image), 1200 x 630; gioplus-hero-de.png for /de/
