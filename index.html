@@ -515,7 +515,6 @@
                 <!-- Desktop Menu -->
                 <div class="hidden lg:flex items-center gap-7 text-sm text-muted">
                     <a href="#features" class="hover:text-strong transition-colors" data-i18n="nav.features">Features</a>
-                    <a href="#reference" class="hover:text-strong transition-colors" data-i18n="nav.range">Everyday range</a>
                     <a href="#devices" class="hover:text-strong transition-colors" data-i18n="nav.devices">Devices</a>
                     <a href="#privacy" class="hover:text-strong transition-colors" data-i18n="nav.privacy">Privacy</a>
                     <a href="#pro" class="hover:text-strong transition-colors" data-i18n="nav.pro">Pro</a>
@@ -543,7 +542,6 @@
         <!-- Mobile Menu Dropdown -->
         <div id="mobile-menu" class="hidden lg:hidden absolute w-full bg-panel border-b border-line p-6 flex-col gap-1">
             <a href="#features" class="block py-2 text-text" onclick="toggleMenu()" data-i18n="nav.features">Features</a>
-            <a href="#reference" class="block py-2 text-text" onclick="toggleMenu()" data-i18n="nav.range">Everyday range</a>
             <a href="#devices" class="block py-2 text-text" onclick="toggleMenu()" data-i18n="nav.devices">Devices</a>
             <a href="#privacy" class="block py-2 text-text" onclick="toggleMenu()" data-i18n="nav.privacy">Privacy</a>
             <a href="#pro" class="block py-2 text-text" onclick="toggleMenu()" data-i18n="nav.pro">Pro</a>
@@ -798,13 +796,45 @@
                     <h3 class="text-lg font-semibold text-strong mb-2" data-i18n="feat.shH">Your progress as an image</h3>
                     <p class="text-muted text-sm leading-relaxed mb-6 flex-grow" data-i18n="feat.shP">Share the arc, the history or your streak as an image, in portrait or square format, for example to Instagram, TikTok or Messages.</p>
                     <div class="app-screen aspect-4/3 overflow-hidden p-4 flex items-center justify-center">
-                        <img data-screen="share-arc" src="/media/screens/light-en-share-arc.jpg" width="600" height="600" loading="lazy" class="block h-full w-auto rounded-xl border border-line" alt="Share card with the arc: 103° of the everyday range, extension, flexion and days measured" data-i18n-attr="alt:feat.shAltArc">
+                        <img data-screen="share-streak" src="/media/screens/light-en-share-streak.jpg" width="600" height="600" loading="lazy" class="block h-full w-auto rounded-xl border border-line" alt="Share card with the streak: days in a row, the week and the latest achievement" data-i18n-attr="alt:feat.shAltStreak">
+                    </div>
+                </div>
+
+                <!-- Everyday range (progress view in the app, JointReference.swift) -->
+                <div class="p-6 flex flex-col bg-ink reveal">
+                    <div class="lbl mb-4" data-i18n="feat.rgLabel">G · Everyday range</div>
+                    <h3 class="text-lg font-semibold text-strong mb-2" data-i18n="range.h3">Your arc next to the everyday range</h3>
+                    <p class="text-muted text-sm leading-relaxed mb-6 flex-grow"><span data-i18n="range.p">Most everyday movements need less than the full range of motion. Gio+ shows your arc next to this everyday range and how many degrees are still missing.</span> <a href="/range-of-motion-reference-values/" class="text-brand underline underline-offset-4" data-i18n="range.all">Reference values for all 38 movements</a></p>
+                    <div class="app-screen aspect-4/3 overflow-hidden p-3 flex flex-col justify-center" aria-hidden="true">
+                        <svg viewBox="0 0 400 262" class="w-full min-h-0 flex-1">
+                            <defs>
+                                <linearGradient id="youGrad" x1="0" y1="0" x2="1" y2="0">
+                                    <stop offset="0" stop-color="#0A84FF"/>
+                                    <stop offset="1" stop-color="#5E5CE6"/>
+                                </linearGradient>
+                            </defs>
+                            <path class="g-normal" d="M40.5 233.1 A162 162 0 1 1 360.1 180.4" fill="none" stroke-width="3" stroke-linecap="round"/>
+                            <path class="g-track" d="M62.1 229.3 A140 140 0 1 1 337.9 229.3" fill="none" stroke-width="20" stroke-linecap="round"/>
+                            <path class="g-func" d="M75.8 140.4 A140 140 0 0 1 324.2 140.4" fill="none" stroke-width="20" stroke-linecap="round"/>
+                            <path d="M89.9 175.5 A114 114 0 0 1 294.8 141.7" fill="none" stroke="url(#youGrad)" stroke-width="18" stroke-linecap="round"/>
+                            <g class="f-muted" font-family="IBM Plex Mono, monospace" font-size="12" text-anchor="middle">
+                                <text x="22" y="248">0°</text><text x="40" y="118">30°</text><text x="236" y="22">90°</text>
+                                <text x="364" y="118">130°</text><text x="384" y="248">160°</text>
+                            </g>
+                            <text class="f-strong" x="200" y="215" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-weight="600" font-size="56">106°</text>
+                            <text class="f-muted" x="200" y="244" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="14" data-i18n="app.ofFunctional">of 100° everyday range</text>
+                        </svg>
+                        <div class="flex flex-wrap justify-center gap-x-3 gap-y-1 text-[11px] text-muted mt-1">
+                            <span class="flex items-center gap-1.5"><span class="w-3 h-1.5 rounded-full" style="background: rgb(var(--arc))"></span><span data-i18n="app.yourArc">Your arc</span></span>
+                            <span class="flex items-center gap-1.5"><span class="w-3 h-1.5 rounded-full" style="background: rgb(var(--func))"></span><span data-i18n="app.legendFunc">Everyday 30–130°</span></span>
+                            <span class="flex items-center gap-1.5"><span class="w-3 h-0.5 rounded-full" style="background: rgb(var(--gauge-normal))"></span><span data-i18n="app.legendRef">Reference 0–145°</span></span>
+                        </div>
                     </div>
                 </div>
 
                 <!-- History -->
                 <div class="p-6 flex flex-col bg-ink reveal">
-                    <div class="lbl mb-4" data-i18n="feat.bLabel">G · History</div>
+                    <div class="lbl mb-4" data-i18n="feat.bLabel">H · History</div>
                     <h3 class="text-lg font-semibold text-strong mb-2" data-i18n="feat.bH">History and weekly trend</h3>
                     <p class="text-muted text-sm leading-relaxed mb-6 flex-grow" data-i18n="feat.bP">A curve shows your range day by day, a dashed trend line its direction. Pro adds the weekly trend and the photo history.</p>
                     <div class="app-screen aspect-4/3 overflow-hidden p-4 flex flex-col" aria-hidden="true">
@@ -837,7 +867,7 @@
 
                 <!-- Achievements -->
                 <div class="p-6 flex flex-col bg-ink reveal">
-                    <div class="lbl mb-4" data-i18n="feat.cLabel">H · Achievements</div>
+                    <div class="lbl mb-4" data-i18n="feat.cLabel">I · Achievements</div>
                     <h3 class="text-lg font-semibold text-strong mb-2" data-i18n="feat.cH">Milestones from daily life</h3>
                     <p class="text-muted text-sm leading-relaxed mb-6 flex-grow" data-i18n="feat.cP">Each achievement is a medal in bronze, silver or gold. After a measurement the app shows the ones you just reached.</p>
                     <div class="app-screen medals aspect-4/3 overflow-hidden p-2 grid grid-cols-3 gap-x-2 gap-y-2 content-center" aria-hidden="true">
@@ -877,7 +907,7 @@
 
                 <!-- Photo history and time-lapse (PhotoHistoryView in the app) -->
                 <div class="p-6 flex flex-col bg-ink reveal">
-                    <div class="lbl mb-4"><span data-i18n="feat.dLabel">I · Photo history</span> <span class="text-brand">· Pro</span></div>
+                    <div class="lbl mb-4"><span data-i18n="feat.dLabel">J · Photo history</span> <span class="text-brand">· Pro</span></div>
                     <h3 class="text-lg font-semibold text-strong mb-2" data-i18n="tl.h3">Photo history and time-lapse</h3>
                     <p class="text-muted text-sm leading-relaxed mb-6 flex-grow" data-i18n="tl.p">Each measurement keeps a photo. The time-lapse plays them in order and shows your progress as movement.</p>
                     <div id="timelapse" class="app-screen aspect-4/3 overflow-hidden p-3 flex flex-col gap-1.5">
@@ -920,7 +950,7 @@
 
                 <!-- Widgets -->
                 <div class="p-6 flex flex-col bg-ink reveal">
-                    <div class="lbl mb-4"><span data-i18n="feat.eLabel">J · Widgets</span> <span class="text-brand">· Pro</span></div>
+                    <div class="lbl mb-4"><span data-i18n="feat.eLabel">K · Widgets</span> <span class="text-brand">· Pro</span></div>
                     <h3 class="text-lg font-semibold text-strong mb-2" data-i18n="w.h3">Widgets</h3>
                     <p class="text-muted text-sm leading-relaxed mb-6 flex-grow" data-i18n="w.p">On the Home and Lock Screen, widgets show whether you have measured today and how your range is developing.</p>
                     <div class="app-screen aspect-4/3 overflow-hidden" aria-hidden="true">
@@ -947,7 +977,7 @@
 
                 <!-- People (PersonSelection in the app) -->
                 <div class="p-6 flex flex-col bg-ink reveal">
-                    <div class="lbl mb-4"><span data-i18n="feat.pLabel">K · People</span> <span class="text-brand">· Pro</span></div>
+                    <div class="lbl mb-4"><span data-i18n="feat.pLabel">L · People</span> <span class="text-brand">· Pro</span></div>
                     <h3 class="text-lg font-semibold text-strong mb-2" data-i18n="ppl.h3">Several people in one app</h3>
                     <p class="text-muted text-sm leading-relaxed mb-6 flex-grow" data-i18n="ppl.p">Add more people, for example family members, training partners or the members of a sports group. Measurements, photos and achievements always belong to one person.</p>
                     <div class="app-screen aspect-4/3 overflow-hidden p-4 flex flex-col justify-center gap-2" aria-hidden="true">
@@ -968,25 +998,6 @@
                         </div>
                     </div>
                 </div>
-
-                <!-- Export (DataTransferFeature in the app) -->
-                <div class="p-6 flex flex-col bg-ink reveal">
-                    <div class="lbl mb-4" data-i18n="feat.xLabel">L · Export</div>
-                    <h3 class="text-lg font-semibold text-strong mb-2" data-i18n="x.h3">Your data to take with you</h3>
-                    <p class="text-muted text-sm leading-relaxed mb-6 flex-grow" data-i18n="x.p">Export your measurements as a table or as a Gio+ backup, for your own analysis or another device.</p>
-                    <div class="app-screen aspect-4/3 overflow-hidden p-4 flex flex-col justify-center gap-2" aria-hidden="true">
-                        <div class="app-card rounded-xl px-3 py-2.5 flex items-center gap-3">
-                            <i class="ph ph-table text-xl text-brand"></i>
-                            <span class="flex-grow min-w-0"><span class="block text-sm text-strong leading-tight" data-i18n="x.csv">Table (CSV)</span><span class="block text-xs text-muted leading-tight" data-i18n="x.csvSub">For Numbers and Excel</span></span>
-                            <i class="ph ph-export text-brand"></i>
-                        </div>
-                        <div class="app-card rounded-xl px-3 py-2.5 flex items-center gap-3">
-                            <i class="ph ph-archive text-xl text-brand"></i>
-                            <span class="flex-grow min-w-0"><span class="block text-sm text-strong leading-tight" data-i18n="x.backup">Gio+ backup</span><span class="block text-xs text-muted leading-tight" data-i18n="x.backupSub">To read back in on another device</span></span>
-                            <i class="ph ph-export text-brand"></i>
-                        </div>
-                    </div>
-                </div>
             </div>
 
             <!-- Planned -->
@@ -999,109 +1010,11 @@
             </div>
         </div>
     </section>
-    <!-- 02 Functional range -->
-    <section id="reference" class="py-20 lg:py-28 border-b border-line bg-panel/60 scroll-mt-16">
-        <div class="max-w-6xl mx-auto px-6">
-            <div class="flex items-center gap-4 mb-12 reveal">
-                <span class="font-mono text-xs text-brand">02</span>
-                <span class="font-mono text-xs uppercase tracking-[0.18em] text-muted" data-i18n="nav.range">Everyday range</span>
-                <span class="h-px flex-1 bg-line"></span>
-            </div>
-
-            <div class="grid lg:grid-cols-12 gap-12 lg:gap-16 items-start">
-                <!-- Gauge as shown in the app -->
-                <div class="lg:col-span-5 min-w-0 reveal" aria-hidden="true">
-                    <div class="app-screen p-4 max-w-md mx-auto lg:mx-0">
-                        <div class="app-card rounded-xl p-5">
-                            <div class="text-lg font-semibold app-title" data-i18n="app.functionalRange">Everyday range</div>
-                            <div class="text-xs text-muted mb-2" data-i18n="app.avg3">Average of the last 3 measurement days</div>
-                            <svg viewBox="0 0 400 270" class="w-full">
-                                <defs>
-                                    <linearGradient id="youGrad" x1="0" y1="0" x2="1" y2="0">
-                                        <stop offset="0" stop-color="#0A84FF"/>
-                                        <stop offset="1" stop-color="#5E5CE6"/>
-                                    </linearGradient>
-                                </defs>
-                                <path class="g-normal" d="M40.5 233.1 A162 162 0 1 1 360.1 180.4" fill="none" stroke-width="3" stroke-linecap="round"/>
-                                <path class="g-track" d="M62.1 229.3 A140 140 0 1 1 337.9 229.3" fill="none" stroke-width="20" stroke-linecap="round"/>
-                                <path class="g-func" d="M75.8 140.4 A140 140 0 0 1 324.2 140.4" fill="none" stroke-width="20" stroke-linecap="round"/>
-                                <path d="M89.9 175.5 A114 114 0 0 1 294.8 141.7" fill="none" stroke="url(#youGrad)" stroke-width="18" stroke-linecap="round"/>
-                                <g class="f-muted" font-family="IBM Plex Mono, monospace" font-size="12" text-anchor="middle">
-                                    <text x="22" y="248">0°</text><text x="40" y="118">30°</text><text x="236" y="22">90°</text>
-                                    <text x="364" y="118">130°</text><text x="384" y="248">160°</text>
-                                </g>
-                                <text class="f-strong" x="200" y="215" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-weight="600" font-size="56">106°</text>
-                                <text class="f-muted" x="200" y="244" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="14" data-i18n="app.ofFunctional">of 100° everyday range</text>
-                            </svg>
-                            <div class="flex flex-wrap gap-x-4 gap-y-1 text-xs text-muted mt-1 mb-4">
-                                <span class="flex items-center gap-1.5"><span class="w-3 h-1.5 rounded-full" style="background: rgb(var(--arc))"></span><span data-i18n="app.yourArc">Your arc</span></span>
-                                <span class="flex items-center gap-1.5"><span class="w-3 h-1.5 rounded-full" style="background: rgb(var(--func))"></span><span data-i18n="app.legendFunc">Everyday 30–130°</span></span>
-                                <span class="flex items-center gap-1.5"><span class="w-3 h-0.5 rounded-full" style="background: rgb(var(--gauge-normal))"></span><span data-i18n="app.legendRef">Reference 0–145°</span></span>
-                            </div>
-                            <div class="border-t border-line pt-3 space-y-2 text-sm">
-                                <div class="flex justify-between gap-3"><span><b class="text-strong font-semibold" data-i18n="t.extension">Extension</b> <span class="text-muted font-mono">20°</span></span><span class="text-mint text-xs text-right" data-i18n="app.reached">✓ everyday range reached</span></div>
-                                <div class="flex justify-between gap-3"><span><b class="text-strong font-semibold" data-i18n="t.flexion">Flexion</b> <span class="text-muted font-mono">125°</span></span><span class="text-brand text-xs text-right" data-i18n="app.toFunctional">5° to everyday range</span></div>
-                            </div>
-                        </div>
-                    </div>
-                    <p class="lbl mt-4" data-i18n="range.fig">Fig. 1 · Progress view, elbow</p>
-                </div>
-
-                <div class="lg:col-span-7 min-w-0">
-                    <h2 class="text-3xl md:text-4xl font-semibold tracking-tight text-strong mb-5 reveal" data-i18n="range.h2">How far you are from the range everyday tasks need</h2>
-                    <p class="text-muted text-lg leading-relaxed mb-10 max-w-xl reveal" data-i18n="range.p">Most everyday movements need less than the full range of motion. Gio+ shows your arc next to this everyday range and how many degrees are still missing.</p>
-
-                    <!-- Reference ranges as used in the app (JointReference.swift) -->
-                    <div class="border border-line rounded-lg overflow-x-auto bg-ink reveal">
-                        <table class="data-table">
-                            <caption class="sr-only" data-i18n="range.caption">Reference ranges used in Gio+ for elbow, knee and shoulder</caption>
-                            <thead>
-                                <tr>
-                                    <th scope="col" data-i18n="range.thJoint">Joint</th>
-                                    <th scope="col" data-i18n="range.thFunc">Everyday</th>
-                                    <th scope="col" data-i18n="range.thRef">Reference</th>
-                                    <th scope="col" class="hidden sm:table-cell">0° – 180°</th>
-                                    <th scope="col" data-i18n="range.thSource">Source</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                <tr>
-                                    <td class="text-strong font-medium" data-i18n="joint.elbow">Elbow</td>
-                                    <td class="font-mono text-mint whitespace-nowrap">30–130°</td>
-                                    <td class="font-mono text-muted whitespace-nowrap">0–145°</td>
-                                    <td class="hidden sm:table-cell"><div class="range-bar" aria-hidden="true"><span class="bg-dim/40" style="left:0;width:80.6%"></span><span class="bg-mint" style="left:16.7%;width:55.6%"></span></div></td>
-                                    <td class="text-muted text-xs">Morrey et al. 1981; Sardelli et al. 2011</td>
-                                </tr>
-                                <tr>
-                                    <td class="text-strong font-medium" data-i18n="joint.knee">Knee</td>
-                                    <td class="font-mono text-mint whitespace-nowrap">10–110°</td>
-                                    <td class="font-mono text-muted whitespace-nowrap">0–135°</td>
-                                    <td class="hidden sm:table-cell"><div class="range-bar" aria-hidden="true"><span class="bg-dim/40" style="left:0;width:75%"></span><span class="bg-mint" style="left:5.6%;width:55.6%"></span></div></td>
-                                    <td class="text-muted text-xs">Laubenthal 1972; Rowe et al. 2000</td>
-                                </tr>
-                                <tr>
-                                    <td class="text-strong font-medium" data-i18n="joint.shoulder">Shoulder <span class="text-muted font-normal">(forward elevation)</span></td>
-                                    <td class="font-mono text-mint whitespace-nowrap">0–120°</td>
-                                    <td class="font-mono text-muted whitespace-nowrap">0–180°</td>
-                                    <td class="hidden sm:table-cell"><div class="range-bar" aria-hidden="true"><span class="bg-dim/40" style="left:0;width:100%"></span><span class="bg-mint" style="left:0;width:66.7%"></span></div></td>
-                                    <td class="text-muted text-xs">Namdari et al. 2012</td>
-                                </tr>
-                            </tbody>
-                        </table>
-                    </div>
-                    <p class="text-xs text-dim mt-4 max-w-xl leading-relaxed reveal" data-i18n="range.note">
-                        Guide values as used in the app. They depend on the task and on how the angle is measured.
-                    </p>
-                    <p class="text-sm mt-4 reveal"><a href="/range-of-motion-reference-values/" class="text-brand underline underline-offset-4" data-i18n="range.all">Reference values for all 38 movements</a></p>
-                </div>
-            </div>
-        </div>
-    </section>
-    <!-- 03 Devices -->
+    <!-- 02 Devices -->
     <section id="devices" class="py-20 lg:py-28 border-b border-line scroll-mt-16">
         <div class="max-w-6xl mx-auto px-6">
             <div class="flex items-center gap-4 mb-12 reveal">
-                <span class="font-mono text-xs text-brand">03</span>
+                <span class="font-mono text-xs text-brand">02</span>
                 <span class="font-mono text-xs uppercase tracking-[0.18em] text-muted" data-i18n="nav.devices">Devices</span>
                 <span class="h-px flex-1 bg-line"></span>
             </div>
@@ -1157,7 +1070,7 @@
     <section id="privacy" class="py-20 lg:py-28 border-b border-line scroll-mt-16">
         <div class="max-w-6xl mx-auto px-6">
             <div class="flex items-center gap-4 mb-12 reveal">
-                <span class="font-mono text-xs text-brand">04</span>
+                <span class="font-mono text-xs text-brand">03</span>
                 <span class="font-mono text-xs uppercase tracking-[0.18em] text-muted" data-i18n="nav.privacy">Privacy</span>
                 <span class="h-px flex-1 bg-line"></span>
             </div>
@@ -1191,7 +1104,7 @@
     <section id="pro" class="py-20 lg:py-28 border-b border-line bg-panel/60 scroll-mt-16">
         <div class="max-w-6xl mx-auto px-6">
             <div class="flex items-center gap-4 mb-12 reveal">
-                <span class="font-mono text-xs text-brand">05</span>
+                <span class="font-mono text-xs text-brand">04</span>
                 <span class="font-mono text-xs uppercase tracking-[0.18em] text-muted" data-i18n="pro.label">Free and Pro</span>
                 <span class="h-px flex-1 bg-line"></span>
             </div>
@@ -1279,7 +1192,6 @@
                     <h4 class="lbl mb-4">App</h4>
                     <ul class="space-y-2.5 text-muted text-sm">
                         <li><a href="#features" class="hover:text-strong transition-colors" data-i18n="nav.features">Features</a></li>
-                        <li><a href="#reference" class="hover:text-strong transition-colors" data-i18n="nav.range">Everyday range</a></li>
                         <li><a href="#devices" class="hover:text-strong transition-colors" data-i18n="nav.devices">Devices</a></li>
                         <li><a href="#pro" class="hover:text-strong transition-colors" data-i18n="pro.label">Free and Pro</a></li>
                         <li><a href="/goniometer-app/" class="hover:text-strong transition-colors" data-i18n="footer.appPage">Goniometer app</a></li>

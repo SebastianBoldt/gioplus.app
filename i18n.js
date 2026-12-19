@@ -38,7 +38,6 @@ const I18N = (() => {
         'theme.toggle': 'Zwischen hellem und dunklem Modus wechseln',
 
         // Navigation and buttons
-        'nav.range': 'Alltagsbereich',
         'nav.features': 'Funktionen',
         'nav.devices': 'Geräte',
         'nav.privacy': 'Datenschutz',
@@ -75,15 +74,9 @@ const I18N = (() => {
         'how.p': 'Ein Goniometer ist ein Winkelmesser für Gelenke. Gio+ liest den Winkel aus dem Kamerabild, mit dem iPhone-Sensor oder mit der Apple Watch. Du kannst ihn auch aus einem Foto bestimmen oder von Hand eintragen.',
 
         // 02 Functional range
-        'range.h2': 'Wie weit du vom Alltagsbereich entfernt bist',
+        'feat.rgLabel': 'G · Alltagsbereich',
+        'range.h3': 'Dein Bogen neben dem Alltagsbereich',
         'range.p': 'Für die meisten Alltagsbewegungen braucht man weniger als den vollen Bewegungsumfang. Gio+ zeigt deinen Bogen neben diesem Alltagsbereich und wie viele Grad noch fehlen.',
-        'range.fig': 'Abb. 1 · Fortschritt, Ellbogen',
-        'range.caption': 'Richtwerte in Gio+ für Ellbogen, Knie und Schulter',
-        'range.thJoint': 'Gelenk',
-        'range.thFunc': 'Alltag',
-        'range.thRef': 'Referenz',
-        'range.thSource': 'Quelle',
-        'range.note': 'Richtwerte wie in der App. Sie hängen von der Aufgabe und von der Messmethode ab.',
         'range.all': 'Referenzwerte für alle 38 Bewegungen',
 
         // App screens rebuilt on the page (wording as in the app)
@@ -125,13 +118,13 @@ const I18N = (() => {
         'feat.wLabel': 'C · Apple Watch',
         'feat.wH': 'Mit der Apple Watch messen',
         'feat.wP': 'Die Uhr am Handgelenk misst sieben Armbewegungen und schickt das Ergebnis ans iPhone.',
-        'feat.bLabel': 'G · Verlauf',
+        'feat.bLabel': 'H · Verlauf',
         'feat.bH': 'Verlauf und Wochenverlauf',
         'feat.bP': 'Eine Kurve zeigt deinen Umfang Tag für Tag, eine gestrichelte Trendlinie die Richtung. Pro ergänzt den Wochenverlauf und den Fotoverlauf.',
-        'feat.cLabel': 'H · Erfolge',
-        'feat.dLabel': 'I · Fotoverlauf',
-        'feat.eLabel': 'J · Widgets',
-        'feat.pLabel': 'K · Personen',
+        'feat.cLabel': 'I · Erfolge',
+        'feat.dLabel': 'J · Fotoverlauf',
+        'feat.eLabel': 'K · Widgets',
+        'feat.pLabel': 'L · Personen',
         'ppl.h3': 'Mehrere Personen in einer App',
         'ppl.p': 'Leg weitere Personen an, etwa Familienmitglieder, Trainingspartner oder die Mitglieder einer Sportgruppe. Messungen, Fotos und Erfolge gehören immer zu einer Person.',
         'ppl.knee': 'Knie · links',
@@ -152,13 +145,6 @@ const I18N = (() => {
         'reg.hip': 'Hüfte',
         'reg.knee': 'Knie',
         'reg.ankle': 'Sprunggelenk und Fuß',
-        'feat.xLabel': 'L · Export',
-        'x.h3': 'Deine Daten zum Mitnehmen',
-        'x.p': 'Exportiere deine Messungen als Tabelle oder als Gio+-Sicherung, etwa für eigene Auswertungen oder ein anderes Gerät.',
-        'x.csv': 'Tabelle (CSV)',
-        'x.csvSub': 'Für Numbers und Excel',
-        'x.backup': 'Gio+-Sicherung',
-        'x.backupSub': 'Zum Einlesen auf einem anderen Gerät',
         'feat.cH': 'Meilensteine aus dem Alltag',
         'feat.cP': 'Jeder Erfolg ist eine Medaille in Bronze, Silber oder Gold. Nach einer Messung zeigt die App, welche du gerade erreicht hast.',
         'feat.shLabel': 'F · Teilen',
@@ -171,7 +157,7 @@ const I18N = (() => {
         'medal.extension': 'Nahezu volle Streckung',
         'medal.squat': 'Tief hocken, Baden',
         'medal.squatV': 'noch 28°',
-        'feat.shAltArc': 'Karte zum Teilen mit dem Bogen: 103° vom Alltagsbereich, Streckung, Beugung und Messtage',
+        'feat.shAltStreak': 'Karte zum Teilen mit der Serie: Tage in Folge, die Woche und der zuletzt erreichte Erfolg',
 
         // Photo history and time-lapse
         'tl.first': 'Erste Messung',
