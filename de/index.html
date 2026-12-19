@@ -388,17 +388,6 @@
             transform: rotate(-40deg);
             animation: tilt 4.5s cubic-bezier(0.45, 0, 0.55, 1) infinite;
         }
-        /* Joints in "Who it is for": each limb moves through its range */
-        @keyframes joint-elbow { 0%, 100% { transform: rotate(-15deg); } 50% { transform: rotate(-125deg); } }
-        @keyframes joint-knee { 0%, 100% { transform: rotate(8deg); } 50% { transform: rotate(115deg); } }
-        @keyframes joint-shoulder { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(-150deg); } }
-        .joint-move {
-            transform-box: view-box;
-            animation: 5s cubic-bezier(0.45, 0, 0.55, 1) infinite;
-        }
-        .joint-elbow { transform-origin: 150px 100px; transform: rotate(-70deg); animation-name: joint-elbow; }
-        .joint-knee { transform-origin: 150px 40px; transform: rotate(60deg); animation-name: joint-knee; animation-delay: -1.2s; }
-        .joint-shoulder { transform-origin: 150px 50px; transform: rotate(-75deg); animation-name: joint-shoulder; animation-delay: -2.4s; }
         /* Camera illustration: the forearm of the figure bends at the elbow */
         @keyframes cam-bend {
             0%, 100% { transform: rotate(-10deg); }
@@ -450,7 +439,6 @@
             .sensor-swing,
             .cam-swing,
             .watch-swing,
-            .joint-move,
             .watch-ring {
                 animation: none;
             }
@@ -827,12 +815,12 @@
                             <line class="g-func" x1="0" y1="22" x2="260" y2="22" stroke-opacity="0.8" stroke-dasharray="4 4"/>
                             <line class="g-func" x1="0" y1="110" x2="260" y2="110" stroke-opacity="0.8" stroke-dasharray="4 4"/>
                             <g fill="url(#barGrad)">
-                                <rect x="18"  y="62" width="14" height="64" rx="7"/>
-                                <rect x="62"  y="52" width="14" height="70" rx="7"/>
-                                <rect x="106" y="42" width="14" height="78" rx="7"/>
-                                <rect x="150" y="34" width="14" height="84" rx="7"/>
+                                <rect x="18"  y="62" width="14" height="38" rx="7"/>
+                                <rect x="62"  y="52" width="14" height="52" rx="7"/>
+                                <rect x="106" y="42" width="14" height="66" rx="7"/>
+                                <rect x="150" y="34" width="14" height="78" rx="7"/>
                                 <rect x="194" y="28" width="14" height="88" rx="7"/>
-                                <rect x="238" y="24" width="14" height="90" rx="7" fill-opacity="0.5"/>
+                                <rect x="238" y="24" width="14" height="96" rx="7" fill-opacity="0.5"/>
                             </g>
                             <g class="f-muted" font-family="IBM Plex Mono, monospace" font-size="9" text-anchor="middle">
                                 <text x="25" y="144" data-i18n="app.wk40">KW 40</text><text x="69" y="144" data-i18n="app.wk41">KW 41</text><text x="113" y="144" data-i18n="app.wk42">KW 42</text>
@@ -846,23 +834,9 @@
                 <div class="p-6 flex flex-col bg-ink reveal">
                     <div class="lbl mb-4" data-i18n="feat.cLabel">H · Erfolge</div>
                     <h3 class="text-lg font-semibold text-strong mb-2" data-i18n="feat.cH">Meilensteine aus dem Alltag</h3>
-                    <p class="text-muted text-sm leading-relaxed mb-6 flex-grow" data-i18n="feat.cP">Erfolge motivieren dich, Schritt für Schritt deine Ziele zu erreichen.</p>
-                    <div class="app-screen aspect-4/3 overflow-hidden p-4 flex flex-col justify-center gap-3" aria-hidden="true">
-                        <div class="flex items-center gap-3">
-                            <div class="relative w-9 h-9 rounded-full flex items-center justify-center text-white" style="background: rgb(var(--arc))"><i class="ph ph-newspaper"></i>
-                                <span class="absolute -bottom-0.5 -right-0.5 w-4 h-4 rounded-full flex items-center justify-center text-[10px] text-white" style="background: rgb(var(--func))"><i class="ph-bold ph-check"></i></span></div>
-                            <div class="flex-grow"><div class="text-sm text-strong" data-i18n="app.newspaper">Zeitung lesen</div><div class="text-xs text-muted"><span class="font-mono">105°</span> · <span data-i18n="app.reachedShort">erreicht</span></div></div>
-                        </div>
-                        <div class="flex items-center gap-3">
-                            <div class="w-9 h-9 rounded-full border-2 border-brand flex items-center justify-center text-text"><i class="ph ph-coffee"></i></div>
-                            <div class="flex-grow"><div class="text-sm text-strong" data-i18n="app.cup">Becher zum Mund</div><div class="text-xs text-muted"><span class="font-mono">130°</span> · <span class="text-brand" data-i18n="app.toGo5">noch 5°</span></div>
-                                <div class="mt-1 h-1 rounded-full bg-track"><div class="h-1 rounded-full bg-brand w-[88%]"></div></div></div>
-                        </div>
-                        <div class="flex items-center gap-3">
-                            <div class="w-9 h-9 rounded-full border-2 border-brand/50 flex items-center justify-center text-muted"><i class="ph ph-phone"></i></div>
-                            <div class="flex-grow"><div class="text-sm text-strong" data-i18n="app.phone">Telefon ans Ohr</div><div class="text-xs text-muted"><span class="font-mono">136°</span> · <span class="text-brand" data-i18n="app.toGo11">noch 11°</span></div>
-                                <div class="mt-1 h-1 rounded-full bg-track"><div class="h-1 rounded-full bg-brand w-[76%]"></div></div></div>
-                        </div>
+                    <p class="text-muted text-sm leading-relaxed mb-6 flex-grow" data-i18n="feat.cP">Jeder Erfolg ist eine Medaille in Bronze, Silber oder Gold. Nach einer Messung zeigt die App, welche du gerade erreicht hast.</p>
+                    <div class="app-screen overflow-hidden" style="aspect-ratio: 720 / 567">
+                        <img data-screen="badges" src="/media/screens/light-de-badges.jpg" width="720" height="567" loading="lazy" class="block w-full h-full object-cover" alt="Gio+ Erfolge: Medaillen für die Beugung, vier von sechs erreicht" data-i18n-attr="alt:feat.cAlt">
                     </div>
                 </div>
 
@@ -976,6 +950,19 @@
                             <span class="flex-grow min-w-0"><span class="block text-sm text-strong leading-tight" data-i18n="x.backup">Gio+-Sicherung</span><span class="block text-xs text-muted leading-tight" data-i18n="x.backupSub">Zum Einlesen auf einem anderen Gerät</span></span>
                             <i class="ph ph-export text-brand"></i>
                         </div>
+                    </div>
+                </div>
+                <!-- Share (ShareProgress in the app) -->
+                <div class="p-6 bg-ink reveal sm:col-span-2 lg:col-span-3 grid lg:grid-cols-3 gap-6 lg:gap-px items-center">
+                    <div class="lg:pr-6">
+                        <div class="lbl mb-4" data-i18n="feat.shLabel">M · Teilen</div>
+                        <h3 class="text-lg font-semibold text-strong mb-2" data-i18n="feat.shH">Dein Fortschritt als Bild</h3>
+                        <p class="text-muted text-sm leading-relaxed" data-i18n="feat.shP">Teile Bogen, Verlauf oder Serie als Bild, im Hochformat oder quadratisch. Das Bild geht über das Teilen-Menü von iOS zum Beispiel an Instagram, TikTok oder Nachrichten.</p>
+                    </div>
+                    <div class="lg:col-span-2 flex gap-3 overflow-x-auto snap-x sm:grid sm:grid-cols-3 sm:overflow-visible lg:pl-6">
+                        <img data-screen="share-arc" src="/media/screens/light-de-share-arc.jpg" width="600" height="600" loading="lazy" class="block w-[72%] shrink-0 snap-start sm:w-full h-auto rounded-xl border border-line" alt="Karte zum Teilen mit dem Bogen: 103° vom Alltagsbereich, Streckung, Beugung und Messtage" data-i18n-attr="alt:feat.shAltArc">
+                        <img data-screen="share-history" src="/media/screens/light-de-share-history.jpg" width="600" height="600" loading="lazy" class="block w-[72%] shrink-0 snap-start sm:w-full h-auto rounded-xl border border-line" alt="Karte zum Teilen mit dem Verlauf: plus 32° Umfang, Kurve mit Trendlinie" data-i18n-attr="alt:feat.shAltHistory">
+                        <img data-screen="share-streak" src="/media/screens/light-de-share-streak.jpg" width="600" height="600" loading="lazy" class="block w-[72%] shrink-0 snap-start sm:w-full h-auto rounded-xl border border-line" alt="Karte zum Teilen mit der Serie: Tage in Folge, die Woche und der zuletzt erreichte Erfolg" data-i18n-attr="alt:feat.shAltStreak">
                     </div>
                 </div>
             </div>
@@ -1141,124 +1128,11 @@
             </div>
         </div>
     </section>
-    <!-- 04 Who it is for -->
-    <section id="who" class="py-20 lg:py-28 border-b border-line bg-panel/60 scroll-mt-16">
-        <div class="max-w-6xl mx-auto px-6">
-            <div class="flex items-center gap-4 mb-12 reveal">
-                <span class="font-mono text-xs text-brand">04</span>
-                <span class="font-mono text-xs uppercase tracking-[0.18em] text-muted" data-i18n="for.label">Für wen</span>
-                <span class="h-px flex-1 bg-line"></span>
-            </div>
-
-            <div class="max-w-2xl mb-12 reveal">
-                <h2 class="text-3xl md:text-4xl font-semibold tracking-tight text-strong mb-5" data-i18n="for.h2">Wann Menschen ihre Beweglichkeit festhalten</h2>
-                <p class="text-muted text-lg leading-relaxed" data-i18n="for.p">Beim Dehnen, im Krafttraining, beim Yoga oder aus Neugier: Wer seine Beweglichkeit regelmäßig misst, sieht, was sich über Wochen verändert.</p>
-            </div>
-
-            <div class="grid md:grid-cols-3 border border-line rounded-lg overflow-hidden divide-y md:divide-y-0 md:divide-x divide-line bg-panel/60">
-                <div class="p-6 reveal">
-                    <div class="app-screen mb-5 overflow-hidden" aria-hidden="true">
-                        <svg viewBox="0 0 300 140" class="w-full h-auto block">
-                            <defs>
-                                <linearGradient id="elbowGrad" gradientUnits="userSpaceOnUse" x1="150" y1="100" x2="225" y2="100">
-                                    <stop offset="0" stop-color="#5E5CE6"/>
-                                    <stop offset="1" stop-color="#0A84FF"/>
-                                </linearGradient>
-                            </defs>
-                            <path class="cam-faint" d="M205 100 A55 55 0 0 0 118.5 55" fill="none" stroke-width="1.5" stroke-dasharray="2 4"/>
-                            <line class="cam-bone" x1="70" y1="100" x2="150" y2="100" stroke-width="10" stroke-linecap="round"/>
-                            <g class="joint-move joint-elbow">
-                                <line x1="150" y1="100" x2="225" y2="100" stroke="url(#elbowGrad)" stroke-width="10" stroke-linecap="round"/>
-                                <circle class="cam-dot" cx="225" cy="100" r="6" stroke-width="1.5"/>
-                            </g>
-                            <circle class="cam-dot" cx="70" cy="100" r="6" stroke-width="1.5"/>
-                            <circle cx="150" cy="100" r="8" fill="#fff" stroke="#0A84FF" stroke-width="3.5"/>
-                        </svg>
-                    </div>
-                    <h3 class="text-lg font-semibold text-strong mb-4" data-i18n="joint.elbowPlain">Ellbogen</h3>
-                    <ul class="text-sm text-text border-t border-line">
-                        <li class="py-2.5 border-b border-line last:border-b-0" data-i18n="for.elbow1">Dehnen und Mobility-Training</li>
-                        <li class="py-2.5 border-b border-line last:border-b-0" data-i18n="for.elbow2">Klettern und Bouldern</li>
-                        <li class="py-2.5 border-b border-line last:border-b-0" data-i18n="for.elbow3">Kraftsport: Klimmzüge, Dips, Liegestütze</li>
-                        <li class="py-2.5 border-b border-line last:border-b-0" data-i18n="for.elbow4">Wurf- und Schlägersportarten</li>
-                        <li class="py-2.5 border-b border-line last:border-b-0" data-i18n="for.elbow5">Yoga und Kampfsport</li>
-                    </ul>
-                </div>
-                <div class="p-6 reveal">
-                    <div class="app-screen mb-5 overflow-hidden" aria-hidden="true">
-                        <svg viewBox="0 0 300 140" class="w-full h-auto block">
-                            <defs>
-                                <linearGradient id="kneeGrad" gradientUnits="userSpaceOnUse" x1="150" y1="40" x2="225" y2="40">
-                                    <stop offset="0" stop-color="#5E5CE6"/>
-                                    <stop offset="1" stop-color="#0A84FF"/>
-                                </linearGradient>
-                            </defs>
-                            <path class="cam-faint" d="M205 40 A55 55 0 0 1 126.8 89.8" fill="none" stroke-width="1.5" stroke-dasharray="2 4"/>
-                            <line class="cam-bone" x1="70" y1="40" x2="150" y2="40" stroke-width="10" stroke-linecap="round"/>
-                            <g class="joint-move joint-knee">
-                                <line x1="150" y1="40" x2="225" y2="40" stroke="url(#kneeGrad)" stroke-width="10" stroke-linecap="round"/>
-                                <circle class="cam-dot" cx="225" cy="40" r="6" stroke-width="1.5"/>
-                            </g>
-                            <circle class="cam-dot" cx="70" cy="40" r="6" stroke-width="1.5"/>
-                            <circle cx="150" cy="40" r="8" fill="#fff" stroke="#0A84FF" stroke-width="3.5"/>
-                        </svg>
-                    </div>
-                    <h3 class="text-lg font-semibold text-strong mb-4" data-i18n="joint.kneePlain">Knie</h3>
-                    <ul class="text-sm text-text border-t border-line">
-                        <li class="py-2.5 border-b border-line last:border-b-0" data-i18n="for.knee1">Tiefe Kniebeuge</li>
-                        <li class="py-2.5 border-b border-line last:border-b-0" data-i18n="for.knee2">Laufen und Radfahren</li>
-                        <li class="py-2.5 border-b border-line last:border-b-0" data-i18n="for.knee3">Yoga: Fersensitz und Hocke</li>
-                        <li class="py-2.5 border-b border-line last:border-b-0" data-i18n="for.knee4">Fußball, Handball, Basketball</li>
-                        <li class="py-2.5 border-b border-line last:border-b-0" data-i18n="for.knee5">Tanz und Turnen</li>
-                        <li class="py-2.5 border-b border-line last:border-b-0" data-i18n="for.knee6">Alltag: Treppe, Hocke, Knien</li>
-                    </ul>
-                </div>
-                <div class="p-6 reveal">
-                    <div class="app-screen mb-5 overflow-hidden" aria-hidden="true">
-                        <svg viewBox="0 0 300 140" class="w-full h-auto block">
-                            <defs>
-                                <linearGradient id="shoulderGrad" gradientUnits="userSpaceOnUse" x1="150" y1="50" x2="150" y2="118">
-                                    <stop offset="0" stop-color="#5E5CE6"/>
-                                    <stop offset="1" stop-color="#0A84FF"/>
-                                </linearGradient>
-                            </defs>
-                            <path class="cam-faint" d="M150 100 A50 50 0 0 0 175 6.7" fill="none" stroke-width="1.5" stroke-dasharray="2 4"/>
-                            <circle cx="150" cy="24" r="11" style="fill: rgb(var(--gauge-normal))"/>
-                            <line class="cam-bone" x1="150" y1="128" x2="150" y2="50" stroke-width="10" stroke-linecap="round"/>
-                            <g class="joint-move joint-shoulder">
-                                <line x1="150" y1="50" x2="150" y2="118" stroke="url(#shoulderGrad)" stroke-width="10" stroke-linecap="round"/>
-                                <circle class="cam-dot" cx="150" cy="118" r="6" stroke-width="1.5"/>
-                            </g>
-                            <circle class="cam-dot" cx="150" cy="128" r="6" stroke-width="1.5"/>
-                            <circle cx="150" cy="50" r="8" fill="#fff" stroke="#0A84FF" stroke-width="3.5"/>
-                        </svg>
-                    </div>
-                    <h3 class="text-lg font-semibold text-strong mb-4" data-i18n="joint.shoulderPlain">Schulter</h3>
-                    <ul class="text-sm text-text border-t border-line">
-                        <li class="py-2.5 border-b border-line last:border-b-0" data-i18n="for.shoulder1">Überkopf-Position im Kraftsport</li>
-                        <li class="py-2.5 border-b border-line last:border-b-0" data-i18n="for.shoulder2">Schwimmen</li>
-                        <li class="py-2.5 border-b border-line last:border-b-0" data-i18n="for.shoulder3">Klettern und Turnen</li>
-                        <li class="py-2.5 border-b border-line last:border-b-0" data-i18n="for.shoulder4">Wurf- und Schlägersportarten</li>
-                        <li class="py-2.5 border-b border-line last:border-b-0" data-i18n="for.shoulder5">Yoga und Mobility-Training</li>
-                    </ul>
-                    <p class="text-xs text-dim mt-4 leading-relaxed" data-i18n="for.shoulderNote">Gemessen wird das Anheben des Arms nach vorn.</p>
-                </div>
-            </div>
-
-            <div class="mt-6 border border-line rounded-lg p-6 grid md:grid-cols-[9rem_1fr] gap-3 md:gap-8 reveal">
-                <div class="lbl flex items-start gap-2"><i class="ph ph-info text-base text-brand"></i> <span data-i18n="notice.label">Hinweis</span></div>
-                <div>
-                    <p class="text-sm text-text leading-relaxed max-w-3xl mb-3" data-i18n="for.more">Gio+ misst außerdem Halswirbelsäule, Rumpf, Unterarm, Handgelenk, Hand und Finger, Hüfte sowie Sprunggelenk und Fuß.</p>
-                    <p class="text-sm text-muted leading-relaxed max-w-3xl" data-i18n="for.notice">Gio+ misst nur. Die App gibt keine Trainings- oder Übungsempfehlung. Bei Beschwerden oder nach einer Verletzung sprich mit Fachleuten, bevor du an deine Grenzen gehst.</p>
-                </div>
-            </div>
-        </div>
-    </section>
-    <!-- 05 Privacy -->
+    <!-- 04 Privacy -->
     <section id="privacy" class="py-20 lg:py-28 border-b border-line scroll-mt-16">
         <div class="max-w-6xl mx-auto px-6">
             <div class="flex items-center gap-4 mb-12 reveal">
-                <span class="font-mono text-xs text-brand">05</span>
+                <span class="font-mono text-xs text-brand">04</span>
                 <span class="font-mono text-xs uppercase tracking-[0.18em] text-muted" data-i18n="nav.privacy">Datenschutz</span>
                 <span class="h-px flex-1 bg-line"></span>
             </div>
@@ -1288,11 +1162,11 @@
             <p class="text-sm text-muted mt-6 reveal" data-i18n="priv.more">Details in der <a href="/terms.html#privacy-policy" class="text-text underline underline-offset-4 decoration-line hover:text-strong">Datenschutzerklärung</a> (auf Englisch).</p>
         </div>
     </section>
-    <!-- 06 Pro -->
+    <!-- 05 Pro -->
     <section id="pro" class="py-20 lg:py-28 border-b border-line bg-panel/60 scroll-mt-16">
         <div class="max-w-6xl mx-auto px-6">
             <div class="flex items-center gap-4 mb-12 reveal">
-                <span class="font-mono text-xs text-brand">06</span>
+                <span class="font-mono text-xs text-brand">05</span>
                 <span class="font-mono text-xs uppercase tracking-[0.18em] text-muted" data-i18n="pro.label">Kostenlos und Pro</span>
                 <span class="h-px flex-1 bg-line"></span>
             </div>
@@ -1322,6 +1196,7 @@
                                 <tr><td class="text-text" data-i18n="pro.r5">Fotoverlauf und Zeitraffer</td><td class="text-dim">–</td><td class="text-mint"><i class="ph-bold ph-check"></i></td></tr>
                                 <tr><td class="text-text" data-i18n="pro.r6">Liste aller Messungen</td><td class="text-mint"><i class="ph-bold ph-check"></i></td><td class="text-mint"><i class="ph-bold ph-check"></i></td></tr>
                                 <tr><td class="text-text" data-i18n="pro.r7">Erfolge</td><td class="text-mint"><i class="ph-bold ph-check"></i></td><td class="text-mint"><i class="ph-bold ph-check"></i></td></tr>
+                                <tr><td class="text-text" data-i18n="pro.r14">Fortschritt als Bild teilen</td><td class="text-mint"><i class="ph-bold ph-check"></i></td><td class="text-mint"><i class="ph-bold ph-check"></i></td></tr>
                                 <tr><td class="text-text" data-i18n="pro.r8">Personen</td><td class="font-mono text-xs text-muted" data-i18n="pro.r8free">Eine</td><td class="font-mono text-xs text-strong" data-i18n="pro.r8pro">Beliebig viele</td></tr>
                                 <tr><td class="text-text" data-i18n="pro.r9">Export, Import und iCloud-Abgleich</td><td class="text-mint"><i class="ph-bold ph-check"></i></td><td class="text-mint"><i class="ph-bold ph-check"></i></td></tr>
                                 <tr><td class="text-text">Widgets</td><td class="text-dim">–</td><td class="text-mint"><i class="ph-bold ph-check"></i></td></tr>
@@ -1381,7 +1256,6 @@
                         <li><a href="#features" class="hover:text-strong transition-colors" data-i18n="nav.features">Funktionen</a></li>
                         <li><a href="#reference" class="hover:text-strong transition-colors" data-i18n="nav.range">Alltagsbereich</a></li>
                         <li><a href="#devices" class="hover:text-strong transition-colors" data-i18n="nav.devices">Geräte</a></li>
-                        <li><a href="#who" class="hover:text-strong transition-colors" data-i18n="for.label">Für wen</a></li>
                         <li><a href="#pro" class="hover:text-strong transition-colors" data-i18n="pro.label">Kostenlos und Pro</a></li>
                         <li><a href="/de/goniometer-app/" class="hover:text-strong transition-colors" data-i18n="footer.appPage">Goniometer-App</a></li>
                         <li><a href="/de/was-ist-ein-goniometer/" class="hover:text-strong transition-colors" data-i18n="footer.whatPage">Was ist ein Goniometer?</a></li>
