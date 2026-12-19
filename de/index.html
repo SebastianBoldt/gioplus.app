@@ -276,6 +276,9 @@
             width: 31.5%;
             border-radius: 14% / 6.44%;
             box-shadow: 0 28px 50px -26px var(--phone-shadow);
+            /* Light grey edge: the black card background would show through the rounded corners as a dark line */
+            background: rgb(var(--app-bg));
+            border-color: var(--line);
         }
         .hero-shot:nth-child(1) { left: 0; top: 0; }
         .hero-shot:nth-child(2) { left: 34.25%; top: 5%; }
