@@ -270,6 +270,10 @@ const I18N = (() => {
         'footer.terms': 'Nutzungsbedingungen',
         'footer.imprint': 'Impressum',
         'footer.accessibility': 'Bedienungshilfen',
+        'footer.appPage': 'Goniometer-App',
+        'footer.whatPage': 'Was ist ein Goniometer?',
+        'how.what': 'Was ist ein Goniometer?',
+        'how.app': 'Mehr zur Goniometer-App',
     };
 
     const original = {}; // text as written in the HTML, by key

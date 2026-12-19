@@ -76,7 +76,9 @@ html = html.replace(/gioplus-hero\.png/g, 'gioplus-hero-de.png');
 // German screenshots from the first paint
 html = html.replace(/\/media\/screens\/light-en-/g, '/media/screens/light-de-');
 
-// German accessibility page
+// German accessibility and content pages
+html = html.replace(/href="\/goniometer-app\/"/g, 'href="/de/goniometer-app/"');
+html = html.replace(/href="\/what-is-a-goniometer\/"/g, 'href="/de/was-ist-ein-goniometer/"');
 html = html.replace(/href="\/accessibility\.html"/g, 'href="/de/accessibility.html"');
 
 // Language switch
