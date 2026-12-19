@@ -258,10 +258,12 @@
         .hero-demo {
             aspect-ratio: 100 / 77;
         }
-        .hero-shot {
+        /* The radius is a share of the screen's size, so the corners look the same at every width.
+           .video-card sets a fixed 28px further down; the doubled class makes this rule win. */
+        .video-card.hero-shot {
             position: absolute;
             width: 31.5%;
-            border-radius: 9% / 4.2%;
+            border-radius: 14% / 6.44%;
             box-shadow: 0 28px 50px -26px var(--phone-shadow);
         }
         .hero-shot:nth-child(1) { left: 0; top: 0; }
