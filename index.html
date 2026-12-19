@@ -244,6 +244,16 @@
             border: 1px solid var(--line);
             border-radius: 8px;
         }
+        /* Medals in the achievements tile: sizes follow the tile's width (cqw), proportions follow the app:
+           rim about 7% of the medal's width, glyph a little smaller than in the app, check badge about 43% of its width */
+        .medals { container-type: inline-size; }
+        .medal { position: relative; display: block; flex-shrink: 0; width: 18cqw; height: 18cqw; filter: drop-shadow(0 0.8cqw 1cqw rgb(0 0 0 / .22)); }
+        .medal > i { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 8.6cqw;
+            background: linear-gradient(#fff, #FFD9B8); -webkit-background-clip: text; background-clip: text; color: transparent; }
+        .medal.locked > i { font-size: 7.5cqw; background: none; color: rgb(var(--muted)); }
+        .medal .tick { position: absolute; right: -2.2cqw; bottom: -1cqw; width: 7.8cqw; height: 7.8cqw; border-radius: 9999px;
+            display: flex; align-items: center; justify-content: center; font-size: 4.6cqw; color: #fff;
+            background: rgb(var(--func)); box-shadow: 0 0 0 0.7cqw rgb(var(--app-bg)); }
         .app-card {
             background: rgb(var(--app-card));
             border: 1px solid var(--line);
@@ -779,20 +789,13 @@
                     </div>
                 </div>
 
-                <!-- Voice guidance (spoken prompts of the measurement, MeasurementEngine in the app) -->
+                <!-- Share (ShareProgress in the app) -->
                 <div class="p-6 flex flex-col bg-ink reveal">
-                    <div class="lbl mb-4" data-i18n="feat.fLabel">F · Voice guidance</div>
-                    <h3 class="text-lg font-semibold text-strong mb-2" data-i18n="v.h3">Voice prompts guide the measurement</h3>
-                    <p class="text-muted text-sm leading-relaxed mb-6 flex-grow" data-i18n="v.p">You stand 1 to 2 m from the device. Gio+ tells you what comes next and reads out each value.</p>
-                    <div class="app-screen aspect-4/3 overflow-hidden p-4 flex flex-col justify-center gap-2.5" aria-hidden="true">
-                        <div class="flex items-center gap-2.5 mb-1">
-                            <span class="w-8 h-8 rounded-full flex items-center justify-center text-white shrink-0" style="background: rgb(var(--arc))"><i class="ph-fill ph-speaker-high"></i></span>
-                            <span class="flex items-center gap-[3px] h-6">
-                                <span class="w-[3px] h-2 rounded-full bg-brand/50"></span><span class="w-[3px] h-4 rounded-full bg-brand/70"></span><span class="w-[3px] h-6 rounded-full bg-brand"></span><span class="w-[3px] h-3 rounded-full bg-brand/70"></span><span class="w-[3px] h-5 rounded-full bg-brand"></span><span class="w-[3px] h-2 rounded-full bg-brand/50"></span><span class="w-[3px] h-4 rounded-full bg-brand/70"></span><span class="w-[3px] h-3 rounded-full bg-brand/50"></span>
-                            </span>
-                        </div>
-                        <div class="app-card rounded-xl rounded-tl-sm px-3 py-2 text-xs leading-snug text-strong" data-i18n="v.say1">“Extension 43 degrees. Now bend and hold.”</div>
-                        <div class="app-card rounded-xl rounded-tl-sm px-3 py-2 text-xs leading-snug text-strong" data-i18n="v.say2">“Done. Average extension 43 degrees, flexion 101 degrees.”</div>
+                    <div class="lbl mb-4" data-i18n="feat.shLabel">F · Share</div>
+                    <h3 class="text-lg font-semibold text-strong mb-2" data-i18n="feat.shH">Your progress as an image</h3>
+                    <p class="text-muted text-sm leading-relaxed mb-6 flex-grow" data-i18n="feat.shP">Share the arc, the history or your streak as an image, in portrait or square format, for example to Instagram, TikTok or Messages.</p>
+                    <div class="app-screen aspect-4/3 overflow-hidden p-4 flex items-center justify-center">
+                        <img data-screen="share-arc" src="/media/screens/light-en-share-arc.jpg" width="600" height="600" loading="lazy" class="block h-full w-auto rounded-xl border border-line" alt="Share card with the arc: 103° of the everyday range, extension, flexion and days measured" data-i18n-attr="alt:feat.shAltArc">
                     </div>
                 </div>
 
@@ -834,8 +837,38 @@
                     <div class="lbl mb-4" data-i18n="feat.cLabel">H · Achievements</div>
                     <h3 class="text-lg font-semibold text-strong mb-2" data-i18n="feat.cH">Milestones from daily life</h3>
                     <p class="text-muted text-sm leading-relaxed mb-6 flex-grow" data-i18n="feat.cP">Each achievement is a medal in bronze, silver or gold. After a measurement the app shows the ones you just reached.</p>
-                    <div class="app-screen overflow-hidden" style="aspect-ratio: 720 / 567">
-                        <img data-screen="badges" src="/media/screens/light-en-badges.jpg" width="720" height="567" loading="lazy" class="block w-full h-full object-cover" alt="Gio+ achievements: medals for flexion, four of six reached" data-i18n-attr="alt:feat.cAlt">
+                    <div class="app-screen medals aspect-4/3 overflow-hidden p-2 grid grid-cols-3 gap-x-2 gap-y-2 content-center" aria-hidden="true">
+                        <svg width="0" height="0" class="absolute" focusable="false"><defs>
+                            <linearGradient id="md-bronze" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E9B48A"/><stop offset=".5" stop-color="#B5713F"/><stop offset="1" stop-color="#8A4F26"/></linearGradient>
+                            <linearGradient id="md-silver" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F2F4F7"/><stop offset=".5" stop-color="#B4BAC4"/><stop offset="1" stop-color="#8A919C"/></linearGradient>
+                            <linearGradient id="md-gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FBE28A"/><stop offset=".5" stop-color="#E0AE2F"/><stop offset="1" stop-color="#B07E12"/></linearGradient>
+                            <linearGradient id="md-face" x1="0.15" y1="0" x2="0.6" y2="1"><stop offset="0" stop-color="#7C7BEA"/><stop offset=".45" stop-color="#4F5BDF"/><stop offset="1" stop-color="#1F6FF2"/></linearGradient>
+                            <linearGradient id="md-lock" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C4C7CE"/><stop offset="1" stop-color="#A2A6AF"/></linearGradient>
+                        </defs></svg>
+                        <div class="flex flex-col items-center text-center gap-1 min-w-0">
+                            <span class="medal"><svg viewBox="0 0 100 100" class="block w-full h-full"><polygon points="50,7 87,28.5 87,71.5 50,93 13,71.5 13,28.5" fill="url(#md-bronze)" stroke="url(#md-bronze)" stroke-width="12" stroke-linejoin="round"/><polygon points="50,10.7 84,30.35 84,69.65 50,89.3 16,69.65 16,30.35" fill="none" stroke="#000" stroke-opacity=".28" stroke-width="8" stroke-linejoin="round"/><polygon points="50,10.7 84,30.35 84,69.65 50,89.3 16,69.65 16,30.35" fill="url(#md-face)" stroke="url(#md-face)" stroke-width="6" stroke-linejoin="round"/></svg><i class="ph-fill ph-person-simple-walk"></i><span class="tick"><i class="ph-bold ph-check"></i></span></span>
+                            <span class="block"><span class="block text-[10px] font-medium leading-tight text-strong" data-i18n="medal.walk">Walking on level ground</span><span class="block font-mono text-[10px] text-muted">65°</span></span>
+                        </div>
+                        <div class="flex flex-col items-center text-center gap-1 min-w-0">
+                            <span class="medal"><svg viewBox="0 0 100 100" class="block w-full h-full"><polygon points="50,7 87,28.5 87,71.5 50,93 13,71.5 13,28.5" fill="url(#md-bronze)" stroke="url(#md-bronze)" stroke-width="12" stroke-linejoin="round"/><polygon points="50,10.7 84,30.35 84,69.65 50,89.3 16,69.65 16,30.35" fill="none" stroke="#000" stroke-opacity=".28" stroke-width="8" stroke-linejoin="round"/><polygon points="50,10.7 84,30.35 84,69.65 50,89.3 16,69.65 16,30.35" fill="url(#md-face)" stroke="url(#md-face)" stroke-width="6" stroke-linejoin="round"/></svg><i class="ph-fill ph-stairs"></i><span class="tick"><i class="ph-bold ph-check"></i></span></span>
+                            <span class="block"><span class="block text-[10px] font-medium leading-tight text-strong" data-i18n="medal.stairs">Climbing stairs</span><span class="block font-mono text-[10px] text-muted">85°</span></span>
+                        </div>
+                        <div class="flex flex-col items-center text-center gap-1 min-w-0">
+                            <span class="medal"><svg viewBox="0 0 100 100" class="block w-full h-full"><polygon points="50,7 87,28.5 87,71.5 50,93 13,71.5 13,28.5" fill="url(#md-silver)" stroke="url(#md-silver)" stroke-width="12" stroke-linejoin="round"/><polygon points="50,10.7 84,30.35 84,69.65 50,89.3 16,69.65 16,30.35" fill="none" stroke="#000" stroke-opacity=".28" stroke-width="8" stroke-linejoin="round"/><polygon points="50,10.7 84,30.35 84,69.65 50,89.3 16,69.65 16,30.35" fill="url(#md-face)" stroke="url(#md-face)" stroke-width="6" stroke-linejoin="round"/></svg><i class="ph-fill ph-chair"></i><span class="tick"><i class="ph-bold ph-check"></i></span></span>
+                            <span class="block"><span class="block text-[10px] font-medium leading-tight text-strong" data-i18n="medal.chair">Getting up from a chair</span><span class="block font-mono text-[10px] text-muted">95°</span></span>
+                        </div>
+                        <div class="flex flex-col items-center text-center gap-1 min-w-0">
+                            <span class="medal"><svg viewBox="0 0 100 100" class="block w-full h-full"><polygon points="50,7 87,28.5 87,71.5 50,93 13,71.5 13,28.5" fill="url(#md-silver)" stroke="url(#md-silver)" stroke-width="12" stroke-linejoin="round"/><polygon points="50,10.7 84,30.35 84,69.65 50,89.3 16,69.65 16,30.35" fill="none" stroke="#000" stroke-opacity=".28" stroke-width="8" stroke-linejoin="round"/><polygon points="50,10.7 84,30.35 84,69.65 50,89.3 16,69.65 16,30.35" fill="url(#md-face)" stroke="url(#md-face)" stroke-width="6" stroke-linejoin="round"/></svg><i class="ph-fill ph-arrow-line-down"></i><span class="tick"><i class="ph-bold ph-check"></i></span></span>
+                            <span class="block"><span class="block text-[10px] font-medium leading-tight text-strong" data-i18n="medal.shoes">Tying shoes</span><span class="block font-mono text-[10px] text-muted">105°</span></span>
+                        </div>
+                        <div class="flex flex-col items-center text-center gap-1 min-w-0">
+                            <span class="medal"><svg viewBox="0 0 100 100" class="block w-full h-full"><polygon points="50,7 87,28.5 87,71.5 50,93 13,71.5 13,28.5" fill="url(#md-gold)" stroke="url(#md-gold)" stroke-width="12" stroke-linejoin="round"/><polygon points="50,10.7 84,30.35 84,69.65 50,89.3 16,69.65 16,30.35" fill="none" stroke="#000" stroke-opacity=".28" stroke-width="8" stroke-linejoin="round"/><polygon points="50,10.7 84,30.35 84,69.65 50,89.3 16,69.65 16,30.35" fill="url(#md-face)" stroke="url(#md-face)" stroke-width="6" stroke-linejoin="round"/></svg><i class="ph-fill ph-arrows-horizontal"></i><span class="tick"><i class="ph-bold ph-check"></i></span></span>
+                            <span class="block"><span class="block text-[10px] font-medium leading-tight text-strong" data-i18n="medal.extension">Nearly full extension</span><span class="block font-mono text-[10px] text-muted">0°</span></span>
+                        </div>
+                        <div class="flex flex-col items-center text-center gap-1 min-w-0">
+                            <span class="medal locked"><svg viewBox="0 0 100 100" class="block w-full h-full"><polygon points="50,7 87,28.5 87,71.5 50,93 13,71.5 13,28.5" fill="url(#md-lock)" stroke="url(#md-lock)" stroke-width="10" stroke-linejoin="round"/><polygon points="50,7 87,28.5 87,71.5 50,93 13,71.5 13,28.5" fill="none" stroke="rgb(var(--arc))" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" pathLength="100" stroke-dasharray="72 100"/></svg><i class="ph-fill ph-lock-simple"></i></span>
+                            <span class="block"><span class="block text-[10px] font-medium leading-tight text-muted" data-i18n="medal.squat">Deep squat, bathing</span><span class="block text-[10px] text-brand" data-i18n="medal.squatV">28° to go</span></span>
+                        </div>
                     </div>
                 </div>
 
@@ -949,19 +982,6 @@
                             <span class="flex-grow min-w-0"><span class="block text-sm text-strong leading-tight" data-i18n="x.backup">Gio+ backup</span><span class="block text-xs text-muted leading-tight" data-i18n="x.backupSub">To read back in on another device</span></span>
                             <i class="ph ph-export text-brand"></i>
                         </div>
-                    </div>
-                </div>
-                <!-- Share (ShareProgress in the app) -->
-                <div class="p-6 bg-ink reveal sm:col-span-2 lg:col-span-3 grid lg:grid-cols-3 gap-6 lg:gap-px items-center">
-                    <div class="lg:pr-6">
-                        <div class="lbl mb-4" data-i18n="feat.shLabel">M · Share</div>
-                        <h3 class="text-lg font-semibold text-strong mb-2" data-i18n="feat.shH">Your progress as an image</h3>
-                        <p class="text-muted text-sm leading-relaxed" data-i18n="feat.shP">Share the arc, the history or your streak as an image, in portrait or square format. It goes through the iOS share sheet, for example to Instagram, TikTok or Messages.</p>
-                    </div>
-                    <div class="lg:col-span-2 flex gap-3 overflow-x-auto snap-x sm:grid sm:grid-cols-3 sm:overflow-visible lg:pl-6">
-                        <img data-screen="share-arc" src="/media/screens/light-en-share-arc.jpg" width="600" height="600" loading="lazy" class="block w-[72%] shrink-0 snap-start sm:w-full h-auto rounded-xl border border-line" alt="Share card with the arc: 103° of the everyday range, extension, flexion and days measured" data-i18n-attr="alt:feat.shAltArc">
-                        <img data-screen="share-history" src="/media/screens/light-en-share-history.jpg" width="600" height="600" loading="lazy" class="block w-[72%] shrink-0 snap-start sm:w-full h-auto rounded-xl border border-line" alt="Share card with the history: plus 32° of range, curve with trend line" data-i18n-attr="alt:feat.shAltHistory">
-                        <img data-screen="share-streak" src="/media/screens/light-en-share-streak.jpg" width="600" height="600" loading="lazy" class="block w-[72%] shrink-0 snap-start sm:w-full h-auto rounded-xl border border-line" alt="Share card with the streak: days in a row, the week and the latest achievement" data-i18n-attr="alt:feat.shAltStreak">
                     </div>
                 </div>
             </div>
